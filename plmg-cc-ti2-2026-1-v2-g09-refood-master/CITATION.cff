@@ -1,0 +1,38 @@
+cff-version: 1.0.1
+message: Please cite this software using these metadata.
+title: ReFood
+authors:
+  - family-names: Menezes de Almeida
+    given-names: Ana Flávia
+
+  - family-names: de Assis Pereira
+    given-names: Clarisse
+
+  - family-names: Neres Barbará
+    given-names: Gabrielly
+
+  - family-names: Lages
+    given-names: Vinicius 
+
+  - family-names: do Val Machado
+    given-names: Max
+    name-suffix: Professor
+    affiliation: PUC Minas
+
+  - family-names: Jeunon de Alencar
+    given-names: Bernado
+    name-suffix: Professor
+    affiliation: PUC Minas
+
+keywords:
+  - food delivery
+  - java
+  - backend
+  - postgres
+  - sparkjava
+
+repository-code: https://github.com/ICEI-PUC-Minas-CC-TI/plmg-cc-ti2-2026-1-v2-g09-refood/tree/master
+
+license: CC-BY-4.0
+version: 1.0.0
+date-released: 2026-05-21
