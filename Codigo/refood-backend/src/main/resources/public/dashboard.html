@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Empresa</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="catalog-body">
+
+<header class="catalog-topbar">
+
+    <div class="brand-inline">
+        <img src="logo.png">
+        <div>
+            <h1>ReFood</h1>
+            <p>Dashboard do estabelecimento</p>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+
+        <a href="perfil-estabelecimento.html"
+           class="meus-pedidos-btn">
+            Voltar
+        </a>
+
+    </div>
+
+</header>
+
+<main class="catalog-page">
+
+    <section class="hero-banner">
+
+        <div>
+            <span class="section-badge">
+                Estatísticas
+            </span>
+
+            <h2>
+                Acompanhe o desempenho do seu negócio
+            </h2>
+
+            <p>
+                Indicadores de vendas, avaliações
+                e desperdício.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="filter-panel">
+
+        <div class="hero-stats">
+
+            <div class="hero-stat-card">
+                <strong id="faturamento">
+                    R$ 0,00
+                </strong>
+                <span>Faturamento</span>
+            </div>
+
+            <div class="hero-stat-card">
+                <strong id="totalPedidos">
+                    0
+                </strong>
+                <span>Pedidos</span>
+            </div>
+
+            <div class="hero-stat-card">
+                <strong id="notaMedia">
+                    0
+                </strong>
+                <span>Avaliação Média</span>
+            </div>
+
+            <div class="hero-stat-card">
+                <strong id="totalAvaliacoes">
+                    0
+                </strong>
+                <span>Avaliações</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section
+        style="
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap:20px;
+        "
+    >
+
+        <div class="offer-card">
+
+            <div class="offer-content">
+
+                <h3>
+                    Situação dos Pedidos
+                </h3>
+
+                <canvas
+                    id="graficoPedidos"
+                ></canvas>
+
+            </div>
+
+        </div>
+
+        <div class="offer-card">
+
+            <div class="offer-content">
+
+                <h3>
+                    Faturamento
+                </h3>
+
+                <canvas
+                    id="graficoFaturamento"
+                ></canvas>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/dashboard.js"></script>
+
+
+
+</body>
+</html>

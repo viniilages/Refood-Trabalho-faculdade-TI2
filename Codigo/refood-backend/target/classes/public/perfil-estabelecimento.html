@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Perfil do Estabelecimento - ReFood
+    </title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="logo.png"
+    >
+
+    <!-- MESMO CSS DO USUÁRIO -->
+    <link
+        rel="stylesheet"
+        href="css/perfilEstabelecimento.css"
+    >
+
+</head>
+
+<body class="catalog-body">
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="catalog-topbar">
+
+    <div class="brand-inline">
+
+        <img
+            src="logo.png"
+            alt="Logo ReFood"
+        >
+
+        <div>
+
+            <h1>
+                ReFood
+            </h1>
+
+            <p>
+                Painel do estabelecimento
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <a
+            href="ofertasEmpresa.html"
+            class="meus-pedidos-btn"
+        >
+            Ofertas
+        </a>
+
+        <a
+            href="pedido_estabelecimento.html"
+            class="meus-pedidos-btn"
+        >
+            Pedidos
+        </a>
+
+    </div>
+
+</header>
+
+<!-- ================= MAIN ================= -->
+
+<main class="catalog-page">
+
+    <!-- HERO -->
+
+    <section class="hero-banner perfil-hero">
+
+        <div class="perfil-hero-info">
+
+            <span class="section-badge">
+                Meu Estabelecimento
+            </span>
+
+            <h2 id="nomeLoja">
+                Minha Loja
+            </h2>
+
+            <p id="descricaoLoja">
+                Breve descrição da loja...
+            </p>
+
+            <small id="horarioLoja">
+                Seg a Sex, 08h às 18h
+            </small>
+
+        </div>
+
+        <div class="perfil-hero-foto">
+
+            <img
+                id="fotoLoja"
+                src="logo.png"
+                alt="Foto da loja"
+            >
+
+        </div>
+
+    </section>
+
+    <!-- AÇÕES -->
+
+    <section class="filter-panel">
+
+        <div class="perfil-acoes">
+
+            <button
+                class="chip"
+                onclick="location.href='produto.html'"
+            >
+                Cadastrar Produto
+            </button>
+
+            <button
+                class="chip"
+                onclick="location.href='cadastro-oferta.html'"
+            >
+                Cadastrar Oferta
+            </button>
+
+            <button
+                class="chip"
+                onclick="location.href='editar-perfil-estabelecimento.html'"
+            >
+                Editar Perfil
+            </button>
+            <button
+    class="chip"
+    onclick="location.href='dashboard.html'"
+>
+    Dashboard
+</button>
+
+            <button
+                class="chip chip-sair"
+                onclick="logout()"
+            >
+                Sair
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- OFERTAS -->
+
+    <section class="carousel-wrap">
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:20px;
+        ">
+
+            <h2>
+                Ofertas
+            </h2>
+
+        </div>
+
+        <div
+            id="listaOfertas"
+            class="carousel-track"
+        >
+
+        </div>
+
+<div id="modalOferta"></div>
+
+
+</main>
+
+<script src="js/perfil-estabelecimento.js"></script>
+
+</body>
+</html>

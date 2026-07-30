@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Painel da Empresa - ReFood
+    </title>
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="logo.png"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/ofertaLaranja.css"
+    >
+
+</head>
+
+<body
+    class="catalog-body"
+    onload="inicializarPainelEmpresa()"
+>
+
+<header class="catalog-topbar">
+
+    <div class="brand-inline">
+
+        <img
+            src="logo.png"
+            alt="Logo ReFood"
+        >
+
+        <div>
+            <h1>ReFood</h1>
+            <p>Evitando desperdício de comida</p>
+        </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+        <div class="search-box">
+
+            <input
+                type="text"
+                id="buscaOfertaEmpresa"
+                placeholder="Buscar minhas ofertas"
+                oninput="renderizarOfertasEmpresa()"
+            >
+
+        </div>
+
+        <a
+            href="pedido_estabelecimento.html"
+            class="meus-pedidos-btn"
+        >
+            Pedidos
+        </a>
+
+        <a
+            href="perfil-estabelecimento.html"
+            class="user-bubble"
+        >
+
+            <img
+                id="fotoEmpresaHeader"
+                src="http://localhost:4567/imagens/user-avatar.jpg"
+                alt="Perfil"
+            >
+
+        </a>
+
+    </div>
+
+</header>
+
+<main class="catalog-page">
+
+    <section class="hero-banner">
+
+        <div>
+
+            <span class="section-badge">
+                Área da empresa
+            </span>
+
+            <h2>
+                Gerencie suas ofertas e reduza desperdícios.
+            </h2>
+
+            <h3
+                id="nomeEmpresaLogada"
+                style="
+                    margin-top:14px;
+                    color:#FFD93D;
+                    font-size:28px;
+                    font-weight:700;
+                    background:rgba(255,255,255,0.12);
+                    padding:12px 18px;
+                    border-radius:14px;
+                    display:inline-block;
+                    border:2px solid rgba(255,255,255,0.18);
+                    backdrop-filter:blur(6px);
+                    box-shadow:0 4px 18px rgba(0,0,0,0.15);
+                "
+            >
+            </h3>
+
+            <p style="margin-top:10px;">
+
+                Veja ofertas ativas,
+                próximas do vencimento
+                e publique novas promoções.
+
+            </p>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div class="hero-stat-card">
+
+                <strong id="statMinhasOfertas">
+                    0
+                </strong>
+
+                <span>
+                    Minhas ofertas
+                </span>
+
+            </div>
+
+            <div class="hero-stat-card">
+
+                <strong id="statVencendo">
+                    0
+                </strong>
+
+                <span>
+                    Vencendo hoje
+                </span>
+
+            </div>
+
+            <div class="hero-stat-card">
+
+                <strong id="statGratisEmpresa">
+                    0
+                </strong>
+
+                <span>
+                    Grátis
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+    
+    <section class="action-buttons">
+  <button class="chip" onclick="novaOferta()">+ Nova oferta</button>
+  <button class="chip" onclick="carregarMinhasOfertas()">Atualizar ofertas</button>
+  <button class="chip" onclick="abrirProdutos()">Cadastrar Produtos</button>
+</section>
+
+    <section class="filter-panel">
+
+        <div class="filter-strip">
+
+            <button
+                class="chip active"
+                onclick="selecionarCategoriaEmpresa('', event)"
+            >
+                Todas
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Marmita', event)"
+            >
+                Marmita
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Padaria', event)"
+            >
+                Padaria
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Lanches', event)"
+            >
+                Lanches
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Salgados', event)"
+            >
+                Salgados
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Doces', event)"
+            >
+                Doces
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Hortifruti', event)"
+            >
+                Hortifruti
+            </button>
+
+            <button
+                class="chip"
+                onclick="selecionarCategoriaEmpresa('Outros', event)"
+            >
+                Outros
+            </button>
+
+        </div>
+
+        <div class="price-filter-wrap">
+
+            <select
+                id="filtroEmpresa"
+                onchange="renderizarOfertasEmpresa()"
+            >
+
+                <option value="todos">
+                    Todas as ofertas
+                </option>
+
+                <option value="ativas">
+                    Somente ativas
+                </option>
+
+                <option value="gratis">
+                    Somente grátis
+                </option>
+
+                <option value="vencendo">
+                    Vencendo hoje
+                </option>
+
+            </select>
+
+        </div>
+
+    </section>
+
+   
+    <!-- CARROSSEL -->
+
+    <section class="carousel-wrap">
+
+        <button
+            class="carousel-btn left"
+            onclick="scrollLeftEmpresa()"
+        >
+            ‹
+        </button>
+
+        <div
+            class="carousel-track"
+            id="listaOfertasEmpresa"
+        ></div>
+
+        <button
+            class="carousel-btn right"
+            onclick="scrollRightEmpresa()"
+        >
+            ›
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL -->
+
+<div
+    id="modalOfertaEmpresa"
+    class="modal hidden"
+>
+
+    <div
+        class="modal-overlay"
+        onclick="fecharModalEmpresa()"
+    ></div>
+
+    <div class="modal-content">
+
+        <button
+            class="close-btn"
+            onclick="fecharModalEmpresa()"
+        >
+            ×
+        </button>
+
+        <div id="detalhesOfertaEmpresa"></div>
+
+    </div>
+
+</div>
+```
+
+
+
+<script>
+
+let minhasOfertas = [];
+let categoriaEmpresaSelecionada = "";
+let produtos = [];
+
+/* ========================= */
+/* INICIALIZAÇÃO */
+/* ========================= */
+
+async function inicializarPainelEmpresa() {
+
+    const estabelecimento =
+        JSON.parse(
+            localStorage.getItem(
+                "estabelecimentoLogado"
+            )
+        );
+
+    if (!estabelecimento) {
+
+        alert("Faça login primeiro.");
+
+        window.location.href =
+            "loginEstabelecimento.html";
+
+        return;
+    }
+
+    /* ESCONDE O TEXTO BEM-VINDO */
+
+    document.getElementById(
+        "nomeEmpresaLogada"
+    ).style.display = "none";
+
+    await carregarMinhasOfertas();
+    await carregarProdutos();
+    atualizarFotoEmpresa();
+}
+
+/* ========================= */
+/* FOTO EMPRESA */
+/* ========================= */
+
+function atualizarFotoEmpresa() {
+
+    const estabelecimento =
+        JSON.parse(
+            localStorage.getItem(
+                "estabelecimentoLogado"
+            )
+        );
+
+    const img =
+        document.getElementById(
+            "fotoEmpresaHeader"
+        );
+
+    if (!img) return;
+
+    const FOTO_PADRAO =
+        "http://localhost:4567/imagens/user-avatar.jpg";
+
+    if (
+        !estabelecimento ||
+        !estabelecimento.foto ||
+        estabelecimento.foto === "null"
+    ) {
+
+        img.src = FOTO_PADRAO;
+        return;
+    }
+
+    img.src =
+        "http://localhost:4567/imagens/" +
+        estabelecimento.foto;
+
+    img.onerror = function () {
+
+        this.src = FOTO_PADRAO;
+    };
+}
+
+/* ========================= */
+/* SCROLL */
+/* ========================= */
+
+function scrollLeftEmpresa() {
+
+    document.getElementById(
+        "listaOfertasEmpresa"
+    ).scrollBy({
+
+        left: -350,
+        behavior: "smooth"
+    });
+}
+
+function scrollRightEmpresa() {
+
+    document.getElementById(
+        "listaOfertasEmpresa"
+    ).scrollBy({
+
+        left: 350,
+        behavior: "smooth"
+    });
+}
+
+/* ========================= */
+/* CARREGAR OFERTAS */
+/* ========================= */
+
+async function carregarMinhasOfertas() {
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:4567/oferta"
+            );
+
+        const dados =
+            await response.json();
+
+        const estabelecimento =
+            JSON.parse(
+                localStorage.getItem(
+                    "estabelecimentoLogado"
+                )
+            );
+
+const hoje = new Date()
+    .toISOString()
+    .split("T")[0];
+
+minhasOfertas =
+    dados.filter(oferta =>
+
+        Number(oferta.fornecedor_id)
+        ===
+        Number(estabelecimento.id)
+
+        &&
+
+        oferta.validade >= hoje
+    );
+
+        atualizarEstatisticasEmpresa();
+
+        renderizarOfertasEmpresa();
+
+    } catch (erro) {
+
+        console.log(erro);
+
+        alert(
+            "Erro ao carregar ofertas."
+        );
+    }
+}
+
+/* ========================= */
+/* ESTATÍSTICAS */
+/* ========================= */
+
+function atualizarEstatisticasEmpresa() {
+
+    document.getElementById(
+        "statMinhasOfertas"
+    ).innerText =
+        minhasOfertas.length;
+
+    const gratis =
+        minhasOfertas.filter(oferta =>
+
+            Number(
+                oferta.preco_promocional
+            ) === 0
+        );
+
+    document.getElementById(
+        "statGratisEmpresa"
+    ).innerText =
+        gratis.length;
+
+    const hoje =
+        new Date()
+            .toISOString()
+            .split("T")[0];
+
+    const vencendo =
+        minhasOfertas.filter(oferta =>
+
+            oferta.validade === hoje
+        );
+
+    document.getElementById(
+        "statVencendo"
+    ).innerText =
+        vencendo.length;
+}
+
+/* ========================= */
+/* FILTRO */
+/* ========================= */
+
+function selecionarCategoriaEmpresa(
+    categoria,
+    event
+) {
+
+    categoriaEmpresaSelecionada =
+        categoria;
+
+    document
+        .querySelectorAll(".filter-strip .chip")
+        .forEach(chip => {
+
+            chip.classList.remove(
+                "active"
+            );
+        });
+
+    event.target.classList.add(
+        "active"
+    );
+
+    renderizarOfertasEmpresa();
+}
+
+/* ========================= */
+/* RENDERIZAR */
+/* ========================= */
+
+function renderizarOfertasEmpresa() {
+
+    const container =
+        document.getElementById(
+            "listaOfertasEmpresa"
+        );
+
+    const busca =
+        document.getElementById(
+            "buscaOfertaEmpresa"
+        )
+        .value
+        .toLowerCase();
+
+    container.innerHTML = "";
+
+    let lista =
+        [...minhasOfertas];
+
+    if (
+        categoriaEmpresaSelecionada !== ""
+    ) {
+
+        lista =
+            lista.filter(oferta =>
+
+                oferta.tipo ===
+                categoriaEmpresaSelecionada
+            );
+    }
+
+    if (busca !== "") {
+
+        lista =
+            lista.filter(oferta =>
+
+                (oferta.nome || "")
+                    .toLowerCase()
+                    .includes(busca)
+            );
+    }
+
+    lista.forEach(oferta => {
+
+        const precoBase =
+            Number(
+                oferta.preco_base || 0
+            );
+
+        const precoPromo =
+            Number(
+                oferta.preco_promocional || 0
+            );
+
+        const desconto =
+            precoBase > 0
+
+            ?
+
+            Math.round(
+                (
+                    (
+                        precoBase -
+                        precoPromo
+                    )
+                    /
+                    precoBase
+                ) * 100
+            )
+
+            :
+
+            0;
+
+        const foto =
+            oferta.foto
+
+            ?
+
+            "http://localhost:4567/imagens/" +
+            oferta.foto
+
+            :
+
+            "semfoto.png";
+
+        container.innerHTML += `
+
+            <div class="offer-card">
+
+                <img
+                    src="${foto}"
+                    class="offer-image"
+                >
+
+                <div class="offer-content">
+
+                    <span class="offer-category">
+                        ${oferta.tipo || "-"}
+                    </span>
+
+                    <h3>
+                        ${oferta.nome || "-"}
+                    </h3>
+
+                    <div class="price-row">
+
+                        <span class="old-price">
+
+                            R$
+                            ${precoBase.toFixed(2)}
+
+                        </span>
+
+                        <span class="new-price">
+
+                            ${
+                                precoPromo === 0
+
+                                ?
+
+                                "GRÁTIS"
+
+                                :
+
+                                "R$ " +
+                                precoPromo.toFixed(2)
+                            }
+
+                        </span>
+
+                    </div>
+
+                    <div class="offer-badges">
+
+                        <span class="badge-discount">
+                            ${desconto}% OFF
+                        </span>
+
+                        <span class="badge-quantity">
+                            ${oferta.quantidade} un.
+                        </span>
+
+                    </div>
+
+                    <div
+                        style="
+                            margin-top:15px;
+                            display:flex;
+                            gap:10px;
+                            flex-wrap:wrap;
+                        "
+                    >
+
+                        <button
+                            class="chip active"
+                            onclick="abrirDetalhesEmpresa(${oferta.id})"
+                        >
+                            Ver detalhes
+                        </button>
+
+                        <button
+                            class="chip"
+                            onclick="editarOferta(${oferta.id})"
+                        >
+                            Editar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        `;
+    });
+}
+
+/* ========================= */
+/* DETALHES */
+/* ========================= */
+
+
+async function abrirDetalhesEmpresa(id) {
+
+    const oferta =
+        minhasOfertas.find(
+            item => item.id == id
+        );
+
+    if (!oferta) return;
+
+    /* PRODUTOS DA OFERTA */
+
+    let produtosHTML = "";
+
+    if (
+        oferta.produtos &&
+        oferta.produtos.length > 0
+    ) {
+
+        produtosHTML += `
+            <div class="produtos-oferta">
+                <h3>Produtos da oferta</h3>
+        `;
+
+        oferta.produtos.forEach(produto => {
+
+            const fotoProduto =
+                produto.foto
+                ?
+                "http://localhost:4567/imagens/" + produto.foto
+                :
+                "semfoto.png";
+
+            produtosHTML += `
+
+                <div class="produto-item">
+
+                    <img
+                        src="${fotoProduto}"
+                        class="produto-item-img"
+                    >
+
+                    <div>
+
+                        <strong>
+                            ${produto.nome}
+                        </strong>
+
+                    </div>
+
+                </div>
+            `;
+        });
+
+        produtosHTML += `</div>`;
+    }
+
+    document.getElementById(
+        "modalOfertaEmpresa"
+    ).classList.remove("hidden");
+
+    document.getElementById(
+        "detalhesOfertaEmpresa"
+    ).innerHTML = `
+
+        <div class="detalhe-oferta-modal">
+
+            <img
+                src="${
+                    oferta.foto
+                    ?
+                    'http://localhost:4567/imagens/' + oferta.foto
+                    :
+                    'semfoto.png'
+                }"
+                class="modal-img"
+            >
+
+            <h2>
+                ${oferta.nome}
+            </h2>
+
+            <p>
+                <strong>Categoria:</strong>
+                ${oferta.tipo || "-"}
+            </p>
+
+            <p>
+                <strong>Preço Base:</strong>
+                R$ ${Number(
+                    oferta.preco_base || 0
+                ).toFixed(2)}
+            </p>
+
+            <p>
+                <strong>Preço Promocional:</strong>
+
+                ${
+                    Number(oferta.preco_promocional) === 0
+                    ?
+                    "GRÁTIS"
+                    :
+                    "R$ " +
+                    Number(oferta.preco_promocional).toFixed(2)
+                }
+            </p>
+
+            <p>
+                <strong>Quantidade:</strong>
+                ${oferta.quantidade || 0}
+            </p>
+
+            <p>
+                <strong>Validade:</strong>
+                ${oferta.validade || "-"}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                ${oferta.status || "-"}
+            </p>
+
+            ${produtosHTML}
+
+            <button
+                class="btn-excluir"
+                onclick="excluirOferta(${oferta.id})"
+            >
+                Excluir Oferta
+            </button>
+
+        </div>
+    `;
+}
+function fecharModalEmpresa() {
+
+    document.getElementById(
+        "modalOfertaEmpresa"
+    ).classList.add("hidden");
+}
+
+/* ========================= */
+/* EDITAR */
+/* ========================= */
+
+async function editarOferta(id) {
+
+    const oferta =
+        minhasOfertas.find(
+            item => item.id == id
+        );
+
+    if (!oferta) {
+        alert("Oferta não encontrada.");
+        return;
+    }
+
+    try {
+
+        const response =
+            await fetch(
+                "http://localhost:4567/oferta-produtos/" + id
+            );
+
+        const produtosOferta =
+            await response.json();
+            console.log("Produtos da oferta:", produtosOferta);
+
+        oferta.produtosSelecionados =
+            produtosOferta;
+
+        localStorage.setItem(
+            "ofertaEditando",
+            JSON.stringify(oferta)
+        );
+
+        window.location.href =
+            "cadastro-oferta.html";
+
+    } catch (erro) {
+
+        console.log(erro);
+
+        alert(
+            "Erro ao carregar produtos."
+        );
+    }
+}
+/* ========================= */
+/* PRODUTOS */
+/* ========================= */
+
+async function carregarProdutos() {
+
+    try {
+
+        const res =
+            await fetch(
+                "http://localhost:4567/produtos"
+            );
+
+        produtos =
+            await res.json();
+
+    } catch (e) {
+
+        console.log(
+            "Erro ao carregar produtos:",
+            e
+        );
+    }
+}
+
+function abrirProdutos() {
+
+    window.location.href =
+        "produto.html";
+}
+
+/* ========================= */
+/* NOVA OFERTA */
+/* ========================= */
+
+function novaOferta() {
+
+    localStorage.removeItem(
+        "ofertaEditando"
+    );
+
+    window.location.href =
+        "cadastro-oferta.html";
+}
+
+/* ========================= */
+/* EXCLUIR OFERTA */
+/* ========================= */
+
+async function excluirOferta(id) {
+
+    const confirmar =
+        confirm(
+            "Deseja realmente excluir esta oferta?"
+        );
+
+    if (!confirmar) return;
+
+    try {
+
+        const response =
+            await fetch(
+                `http://localhost:4567/oferta/${id}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Erro ao excluir"
+            );
+        }
+
+        fecharModalEmpresa();
+
+        await carregarMinhasOfertas();
+
+        alert(
+            "Oferta excluída com sucesso!"
+        );
+
+    } catch (erro) {
+
+        console.log(erro);
+
+        alert(
+            "Erro ao excluir oferta."
+        );
+    }
+}
+
+</script>
+
+
+</body>
+</html>

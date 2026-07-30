@@ -1,0 +1,808 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+    --green:#4caf50;
+    --green-dark:#2e7d32;
+    --orange:#ff7a18;
+    --text:#1f2d24;
+    --muted:#60706a;
+    --bg:#f5f7f6;
+    --white:#ffffff;
+    --shadow:0 18px 45px rgba(0,0,0,.12);
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body.catalog-body{
+    font-family:'Poppins',sans-serif;
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+        circle at top left,
+        rgba(76,175,80,.12),
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at bottom right,
+        rgba(255,122,24,.15),
+        transparent 35%
+    ),
+    linear-gradient(
+        135deg,
+        #f8fffa,
+        #eef8ef
+    );
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.catalog-topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 8%;
+
+    position:sticky;
+    top:0;
+    z-index:999;
+
+    background:rgba(255,255,255,.85);
+    backdrop-filter:blur(18px);
+
+    border-bottom:1px solid rgba(0,0,0,.05);
+}
+
+.brand-inline{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand-inline img{
+    width:60px;
+}
+
+.brand-inline h1{
+    font-size:26px;
+    color:var(--green-dark);
+}
+
+.brand-inline p{
+    font-size:13px;
+    color:var(--muted);
+}
+
+.topbar-right{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.user-bubble img{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid var(--green);
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+.chip{
+    border:none;
+    padding:12px 24px;
+    border-radius:999px;
+
+    cursor:pointer;
+    background:white;
+
+    font-weight:600;
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+}
+
+.chip:hover{
+    transform:translateY(-3px);
+}
+
+.chip.active{
+    background:
+    linear-gradient(
+        135deg,
+        var(--green),
+        var(--green-dark)
+    );
+
+    color:white;
+}
+
+/* =========================
+   HERO PERFIL
+========================= */
+
+.perfil-estabelecimento-hero{
+    margin:40px 8%;
+    padding:40px;
+
+    display:flex;
+    align-items:center;
+    gap:40px;
+
+    background:rgba(255,255,255,.78);
+    backdrop-filter:blur(18px);
+
+    border-radius:36px;
+    box-shadow:var(--shadow);
+}
+
+#fotoEstabelecimento{
+    width:200px;
+    height:200px;
+
+    object-fit:cover;
+    border-radius:50%;
+
+    border:6px solid white;
+
+    box-shadow:
+    0 20px 40px rgba(0,0,0,.15);
+}
+
+.perfil-estabelecimento-info{
+    flex:1;
+}
+
+.section-badge{
+    display:inline-block;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    background:rgba(76,175,80,.12);
+
+    color:var(--green-dark);
+
+    font-weight:600;
+
+    margin-bottom:18px;
+}
+
+.perfil-estabelecimento-info h2{
+    font-size:38px;
+    color:var(--green-dark);
+    margin-bottom:12px;
+}
+
+.perfil-descricao{
+    color:var(--muted);
+    font-size:15px;
+    line-height:1.8;
+    margin-bottom:30px;
+}
+
+/* =========================
+   INFO GRID
+========================= */
+
+.perfil-info-grid{
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:20px;
+}
+
+.perfil-info-card{
+    background:white;
+    border-radius:24px;
+    padding:22px;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.08);
+
+    transition:.25s;
+}
+
+.perfil-info-card:hover{
+    transform:translateY(-4px);
+}
+
+.perfil-info-card span{
+    display:block;
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.perfil-info-card strong{
+    color:var(--text);
+    font-size:16px;
+}
+
+/* =========================
+   FILTROS
+========================= */
+
+.perfil-filtros{
+    margin:35px 8%;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+.filter-strip{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.price-filter-wrap{
+    flex:1;
+    display:flex;
+    justify-content:flex-end;
+}
+
+#buscaOfertaPerfil{
+    width:350px;
+
+    padding:15px 22px;
+
+    border:none;
+    outline:none;
+
+    border-radius:20px;
+
+    background:white;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,.08);
+
+    transition:.25s;
+}
+
+#buscaOfertaPerfil:focus{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 15px 35px rgba(76,175,80,.15);
+}
+
+/* =========================
+   CABEÇALHO OFERTAS
+========================= */
+
+.perfil-ofertas-cabecalho{
+    margin:40px 8% 25px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.perfil-ofertas-cabecalho h2{
+    font-size:30px;
+    color:var(--green-dark);
+}
+
+#totalOfertasPerfil{
+    background:white;
+
+    padding:12px 22px;
+
+    border-radius:999px;
+
+    box-shadow:var(--shadow);
+
+    color:var(--green-dark);
+}
+
+/* =========================
+   GRID OFERTAS
+========================= */
+
+.perfil-ofertas-grid{
+    margin:0 8% 60px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fill,minmax(300px,1fr));
+
+    gap:28px;
+}
+
+/* CARD */
+
+.offer-card{
+    background:white;
+    border-radius:32px;
+    overflow:hidden;
+
+    display:flex;
+    flex-direction:column;
+
+    min-height:520px;
+
+    box-shadow:
+    0 15px 35px rgba(0,0,0,.10);
+
+    transition:.3s;
+}
+
+.offer-card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+    0 25px 55px rgba(46,125,50,.22);
+}
+
+.offer-image{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.offer-content{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    padding:22px;
+}
+
+.offer-category{
+    background:#e8f5e9;
+    color:var(--green-dark);
+
+    width:max-content;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:13px;
+    font-weight:600;
+
+    margin-bottom:14px;
+}
+
+.offer-content h3{
+    font-size:22px;
+    color:var(--green-dark);
+
+    margin-bottom:10px;
+}
+
+.descricao{
+    color:var(--muted);
+
+    font-size:14px;
+    line-height:1.6;
+
+    margin-bottom:18px;
+}
+
+.price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    margin-top:auto;
+}
+
+.old-price{
+    display:block;
+
+    text-decoration:line-through;
+    color:#999;
+}
+
+.new-price{
+    color:var(--green-dark);
+    font-size:26px;
+}
+
+.discount-badge{
+    background:#e8f5e9;
+    color:var(--green-dark);
+
+    padding:10px 14px;
+
+    border-radius:999px;
+
+    font-size:13px;
+    font-weight:700;
+}
+
+.discount-badge.free{
+    background:#fff4e5;
+    color:#ff7a18;
+}
+
+.perfil-oferta-meta{
+    display:flex;
+    justify-content:space-between;
+
+    margin:18px 0;
+
+    color:#666;
+    font-size:14px;
+}
+
+.btn-detalhes{
+    width:100%;
+    border:none;
+
+    border-radius:18px;
+
+    padding:16px;
+
+    font-size:16px;
+    font-weight:700;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        var(--green),
+        var(--green-dark)
+    );
+
+    transition:.25s;
+}
+
+.btn-detalhes:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-state{
+    grid-column:1/-1;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:50px;
+
+    text-align:center;
+
+    box-shadow:var(--shadow);
+}
+
+.empty-state h3{
+    color:var(--green-dark);
+    margin-bottom:10px;
+}
+
+/* =========================
+   MODAL
+========================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+
+    background:rgba(0,0,0,.65);
+
+    backdrop-filter:blur(10px);
+
+    z-index:99999;
+}
+
+.modal.hidden{
+    display:none;
+}
+
+.modal-card-detail{
+    position:relative;
+
+    width:100%;
+    max-width:700px;
+
+    max-height:88vh;
+    overflow-y:auto;
+
+    background:#fff;
+
+    border-radius:32px;
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.25);
+
+    animation:showModal .25s ease;
+
+    scrollbar-width:none;
+}
+
+.modal-card-detail::-webkit-scrollbar{
+    display:none;
+}
+
+/* IMAGEM TOPO */
+
+#detalhesOfertaPerfil > div{
+    border-radius:32px;
+    overflow:hidden;
+}
+
+#detalhesOfertaPerfil img{
+    width:100%;
+    height:260px !important;
+    object-fit:cover;
+    display:block;
+}
+@keyframes showModal{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.close-btn{
+    position:absolute;
+
+    top:20px;
+    right:20px;
+
+    width:52px;
+    height:52px;
+
+    border:none;
+    border-radius:50%;
+
+    background:white;
+
+    font-size:28px;
+
+    cursor:pointer;
+
+    z-index:999;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+.close-btn:hover{
+    background:var(--green);
+    color:white;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:900px){
+
+    .perfil-estabelecimento-hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .perfil-filtros{
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .price-filter-wrap{
+        justify-content:center;
+    }
+
+    #buscaOfertaPerfil{
+        width:100%;
+    }
+
+    .perfil-ofertas-cabecalho{
+        flex-direction:column;
+        gap:15px;
+        text-align:center;
+    }
+}
+
+@media(max-width:600px){
+
+    .catalog-topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    #fotoEstabelecimento{
+        width:150px;
+        height:150px;
+    }
+
+    .perfil-estabelecimento-info h2{
+        font-size:30px;
+    }
+
+    .perfil-oferta-meta{
+        flex-direction:column;
+        gap:8px;
+    }
+}
+
+#detalhesOfertaPerfil h2{
+    font-size:30px !important;
+    font-weight:700 !important;
+    line-height:1.2;
+    letter-spacing:-0.5px;
+}
+
+#detalhesOfertaPerfil p{
+    font-size:15px !important;
+    line-height:1.7 !important;
+    color:#666 !important;
+}
+
+#detalhesOfertaPerfil strong{
+    font-size:18px;
+}
+
+#detalhesOfertaPerfil span{
+    font-size:14px;
+}
+/* =========================
+   ÁREA QUANTIDADE + RESERVA
+========================= */
+
+.food-input-area{
+    margin:28px 0;
+}
+
+.food-input-area label{
+    display:block;
+    font-size:15px;
+    font-weight:700;
+    color:var(--green-dark);
+    margin-bottom:12px;
+}
+
+/* WRAPPER DA QUANTIDADE */
+
+.quantidade-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    background:#f8faf8;
+
+    border:2px solid #edf3ed;
+
+    border-radius:22px;
+
+    padding:10px;
+
+    box-shadow:
+    inset 0 2px 8px rgba(0,0,0,.03);
+}
+
+/* BOTÕES + e - */
+
+.qtd-btn{
+    width:52px;
+    height:52px;
+
+    border:none;
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:26px;
+    font-weight:700;
+
+    color:var(--green-dark);
+
+    background:white;
+
+    transition:.2s;
+
+    box-shadow:
+    0 4px 10px rgba(0,0,0,.08);
+}
+
+.qtd-btn:hover{
+    transform:translateY(-2px);
+    background:var(--green);
+    color:white;
+}
+
+/* INPUT */
+
+.food-input-area input{
+    width:90px;
+    height:52px;
+
+    border:none;
+    outline:none;
+
+    background:transparent;
+
+    text-align:center;
+
+    font-size:22px;
+    font-weight:700;
+
+    color:var(--text);
+}
+
+/* =========================
+   BOTÃO RESERVA
+========================= */
+
+.food-btn{
+    width:100%;
+
+    border:none;
+    border-radius:24px;
+
+    padding:20px;
+
+    font-size:18px;
+    font-weight:700;
+
+    letter-spacing:.3px;
+
+    cursor:pointer;
+
+    color:white;
+
+    background:
+    linear-gradient(
+        135deg,
+        #4caf50,
+        #2e7d32
+    );
+
+    box-shadow:
+    0 15px 30px rgba(76,175,80,.30);
+
+    transition:.25s;
+}
+
+.food-btn:hover{
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 20px 40px rgba(76,175,80,.40);
+}
+
+.food-btn:active{
+    transform:scale(.98);
+}

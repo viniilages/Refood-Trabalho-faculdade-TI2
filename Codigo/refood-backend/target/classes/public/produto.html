@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro de Produto</title>
+
+    <link rel="stylesheet" href="css/produto.css">
+    <link rel="icon" type="image/png" href="logo.png">
+
+</head>
+
+<body>
+
+<div class="pagina-oferta">
+
+    <div class="topo-oferta">
+
+        <div class="topo-esquerda">
+            <img src="logo.png" class="logo-topo">
+
+            <div>
+                <span class="badge-topo">Área da empresa</span>
+                <h1>Novo Produto</h1>
+                <p>Cadastre produtos para utilizar nas ofertas.</p>
+            </div>
+        </div>
+
+        <button class="buscar-btn"
+            onclick="window.location.href='ofertasEmpresa.html'">
+            Voltar
+        </button>
+
+    </div>
+
+    <div class="formulario-oferta">
+
+        <div class="grid-form">
+
+            <div class="input-group">
+                <label>Nome do produto</label>
+                <input type="text" id="nome"
+                       placeholder="Ex: Marmita fitness">
+            </div>
+
+            <div class="input-group"
+                 style="grid-column: 2; grid-row: 1 / span 2;">
+                <label>Descrição</label>
+                <textarea id="descricao"
+                          placeholder="Descrição do produto"
+                          style="height:100%; min-height:120px;">
+                </textarea>
+            </div>
+
+        </div>
+
+        <!-- ================= IMAGEM ================= -->
+
+        <div class="upload-area">
+
+            <!-- BOTÕES LADO A LADO -->
+            <div style="display:flex; gap:15px; margin-bottom:15px;">
+
+                <!-- ESCOLHER IMAGEM -->
+                <label class="upload-box">
+                    Escolher imagem
+                    <input type="file"
+                           id="foto"
+                           accept="image/*"
+                           onchange="previewImagem(event)">
+                </label>
+
+                <!-- GERAR IMAGEM -->
+                <button type="button"
+                        class="upload-box"
+                        onclick="ativarGeracao()">
+                    Gerar imagem
+                </button>
+
+            </div>
+
+            <!-- CAMPO PARA DESCREVER A IMAGEM -->
+            <div id="areaGerar"
+                 style="display:none; margin-bottom:15px;">
+
+                <textarea id="descricaoImagem"
+                    placeholder="Descreva a imagem que você deseja gerar"
+                    style="width:100%; min-height:80px;">
+                </textarea>
+
+                <button type="button"
+                        class="publicar-btn"
+                        style="margin-top:10px;"
+                        onclick="gerarImagem()">
+                    Confirmar geração
+                </button>
+            </div>
+
+            <img id="preview" class="preview-image">
+
+        </div>
+
+        <!-- BOTÃO FINAL -->
+
+        <button class="publicar-btn"
+                onclick="salvarProduto()">
+            Cadastrar produto
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+let tipoImagem = "upload";
+let arquivoGerado = "";
+
+function previewImagem(event) {
+
+    tipoImagem = "upload";
+
+    const arquivo = event.target.files[0];
+
+    if (!arquivo) return;
+
+    const preview =
+        document.getElementById("preview");
+
+    preview.src =
+        URL.createObjectURL(arquivo);
+
+    preview.style.display = "block";
+
+    document.getElementById(
+        "areaGerar"
+    ).style.display = "none";
+}
+
+function ativarGeracao() {
+
+    tipoImagem = "gerar";
+
+    document.getElementById(
+        "areaGerar"
+    ).style.display = "block";
+
+    document.getElementById(
+        "preview"
+    ).style.display = "none";
+}
+
+async function gerarImagem() {
+
+    const texto =
+        document.getElementById(
+            "descricaoImagem"
+        ).value;
+
+    if (!texto.trim()) {
+
+        alert(
+            "Descreva a imagem primeiro."
+        );
+
+        return;
+    }
+
+    try {
+
+        const params =
+            new URLSearchParams();
+
+        params.append(
+            "prompt",
+            texto
+        );
+
+        const response =
+            await fetch(
+                "http://localhost:4567/gerar-imagem",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    },
+                    body: params
+                }
+            );
+
+        if (!response.ok) {
+
+            throw new Error(
+                "Erro ao gerar imagem"
+            );
+        }
+
+        const dados =
+            await response.json();
+
+        // GUARDA O NOME DO ARQUIVO GERADO
+        arquivoGerado = dados.arquivo;
+
+        const preview =
+            document.getElementById(
+                "preview"
+            );
+
+        preview.src =
+            "http://localhost:4567/imagens/" +
+            dados.arquivo;
+
+        preview.style.display =
+            "block";
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert(
+            "Não foi possível gerar a imagem."
+        );
+    }
+}
+
+async function salvarProduto() {
+
+    try {
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "nome",
+            document.getElementById(
+                "nome"
+            ).value
+        );
+
+        formData.append(
+            "descricao",
+            document.getElementById(
+                "descricao"
+            ).value
+        );
+
+        formData.append(
+            "tipoImagem",
+            tipoImagem
+        );
+
+        if (
+            tipoImagem === "upload"
+        ) {
+
+            const foto =
+                document.getElementById(
+                    "foto"
+                ).files[0];
+
+            if (foto) {
+
+                formData.append(
+                    "foto",
+                    foto
+                );
+            }
+        }
+
+        if (
+            tipoImagem === "gerar"
+        ) {
+
+            if (!arquivoGerado) {
+
+                alert(
+                    "Gere uma imagem antes de cadastrar o produto."
+                );
+
+                return;
+            }
+
+            formData.append(
+                "arquivoGerado",
+                arquivoGerado
+            );
+        }
+
+        const response =
+            await fetch(
+                "http://localhost:4567/produtos",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        const texto =
+            await response.text();
+
+        if (response.ok) {
+
+            alert(
+                "Produto cadastrado com sucesso!"
+            );
+
+            window.location.href =
+                "produto.html";
+
+        } else {
+
+            alert(texto);
+        }
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert(
+            "Erro ao cadastrar produto."
+        );
+    }
+}
+
+</script>
+</body>
+</html>

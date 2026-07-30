@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro Estabelecimento • ReFood</title>
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- MESMO CSS -->
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="hero-container">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+
+      <div class="logo-wrap">
+        <img src="logo.png">
+        <span>ReFood</span>
+      </div>
+
+      <div class="badge">
+        Etapa 1 de 2 • Dados do Estabelecimento
+      </div>
+
+      <h1>
+        Cadastre seu
+        <span>negócio</span>
+      </h1>
+
+      <p>
+        Informe os dados básicos do seu estabelecimento para começar
+        a publicar ofertas sustentáveis.
+      </p>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right">
+
+      <div class="form-card">
+
+        <h2>Cadastro</h2>
+
+        <div class="input-group">
+          <input type="text" id="nome" placeholder="Nome do estabelecimento">
+          <small class="erro" id="erro-nome"></small>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="cnpj" placeholder="CNPJ" maxlength="18">
+          <small class="erro" id="erro-cnpj"></small>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="telefone" placeholder="Telefone" maxlength="15">
+          <small class="erro" id="erro-telefone"></small>
+        </div>
+
+        <div class="input-group">
+          <input type="email" id="email" placeholder="Email">
+          <small class="erro" id="erro-email"></small>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="senha" placeholder="Senha">
+          <small class="erro" id="erro-senha"></small>
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="endereco" placeholder="Endereço">
+          <small class="erro" id="erro-endereco"></small>
+        </div>
+
+        <button onclick="irParaFinalizarPerfil()">
+          Continuar →
+        </button>
+
+        <p class="footer-text">
+          Já possui conta?
+          <a href="loginEstabelecimento.html">Faça login</a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/estabelecimento.js"></script>
+</body>
+</html>

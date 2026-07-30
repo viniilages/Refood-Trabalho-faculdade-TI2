@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Ofertas - ReFood</title>
+
+<link rel="icon" type="image/png" href="logo.png">
+
+<link rel="stylesheet" href="css/ofertaN.css">
+
+</head>
+
+
+<body class="catalog-body" onload="inicializarOfertasPage()">
+
+
+
+<header class="catalog-topbar">
+
+
+<div class="brand-inline">
+
+<img src="logo.png" alt="Logo ReFood">
+
+<h1>
+ReFood
+</h1>
+
+<p>
+Evitando desperdício de comida
+</p>
+
+</div>
+
+
+
+<div class="topbar-right">
+
+
+<div class="search-box">
+
+<input 
+type="text"
+id="buscaOferta"
+placeholder="Buscar produto, estabelecimento ou bairro"
+oninput="renderizarOfertas()">
+
+</div>
+
+
+
+<a href="pedidos.html" class="meus-pedidos-btn">
+
+Meus Pedidos
+
+</a>
+
+
+
+<a href="perfilusuario.html" class="user-bubble">
+
+<img src="user-avatar.jpg" alt="Perfil do usuário">
+
+</a>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+<main class="catalog-page">
+
+
+
+<section class="hero-banner">
+
+
+<div>
+
+<span class="section-badge">
+
+Vitrine baseada em estabelecimento + produto + oferta
+
+</span>
+
+
+<h2>
+
+Comida boa, perto de vencer, com desconto forte ou até grátis.
+
+</h2>
+
+
+</div>
+
+
+
+
+<div class="hero-stats">
+
+
+<div class="hero-stat-card">
+
+<strong id="statTotal">
+0
+</strong>
+
+<span>
+Ofertas ativas
+</span>
+
+</div>
+
+
+
+<div class="hero-stat-card">
+
+<strong id="statGratis">
+0
+</strong>
+
+<span>
+Grátis
+</span>
+
+</div>
+
+
+
+<div class="hero-stat-card">
+
+<strong id="statDesconto">
+0
+</strong>
+
+<span>
+40%+ OFF
+</span>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+<!-- FILTRO DE PREÇO -->
+
+
+<section class="filter-panel">
+
+<div class="filtros-preco">
+
+<button 
+class="filtro-preco ativo"
+onclick="filtrarPreco('todos', this)">
+Todos
+</button>
+
+
+<button 
+class="filtro-preco"
+onclick="filtrarPreco('gratis', this)">
+Grátis
+</button>
+
+
+<button 
+class="filtro-preco"
+onclick="filtrarPreco('ate10', this)">
+Até R$10
+</button>
+
+
+<button 
+class="filtro-preco"
+onclick="filtrarPreco('ate20', this)">
+Até R$20
+</button>
+
+
+<button 
+class="filtro-preco"
+onclick="filtrarPreco('acima20', this)">
+Acima de R$20
+</button>
+
+</div>
+
+</section>
+
+
+
+
+<!-- AQUI O JAVASCRIPT VAI CRIAR OS CARROSSEIS -->
+
+<section id="categoriasOfertas">
+
+
+</section>
+
+
+
+
+
+</main>
+
+
+
+
+
+
+<!-- MODAL -->
+
+<div id="modalOferta" class="modal hidden">
+
+
+<div class="modal-card modal-card-detail">
+
+
+<button 
+class="close-btn"
+onclick="fecharModal()">
+
+×
+
+</button>
+
+
+<div id="detalhesOferta"></div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<script src="js/script2.js"></script>
+
+
+</body>
+
+</html>

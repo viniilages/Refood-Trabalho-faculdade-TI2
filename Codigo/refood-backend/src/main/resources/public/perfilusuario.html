@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - ReFood</title>
+
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="css/ofertas.css">
+</head>
+
+<body class="catalog-body">
+
+<header class="catalog-topbar">
+
+    <div class="brand-inline">
+        <img src="logo.png" alt="Logo ReFood">
+
+        <div>
+            <h1>ReFood</h1>
+            <p>Evitando desperdício de comida</p>
+        </div>
+    </div>
+
+    <div class="topbar-right">
+
+        <a href="ofertas.html" class="meus-pedidos-btn">
+            Ofertas
+        </a>
+
+        <a href="pedidos.html" class="meus-pedidos-btn">
+            Meus Pedidos
+        </a>
+
+    </div>
+
+</header>
+
+<main class="catalog-page">
+
+    <section class="hero-banner perfil-hero">
+
+        <div class="perfil-hero-info">
+
+            <span class="section-badge">
+                Minha Conta
+            </span>
+
+            <h2 id="nome">
+                Carregando...
+            </h2>
+
+            <p id="email">
+                Carregando...
+            </p>
+
+        </div>
+
+        <div class="perfil-hero-foto">
+
+            <img
+                id="foto"
+                src="http://localhost:4567/imagens/user-avatar.jpg"
+                alt="Foto do usuário"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <section class="filter-panel">
+
+        <div class="perfil-acoes">
+
+            <button
+                class="chip"
+                onclick="editar()">
+
+                Editar Perfil
+
+            </button>
+
+
+            <button
+                class="chip chip-sair"
+                onclick="logout()">
+
+                Sair
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="js/perfilusuario.js"></script>
+
+</body>
+</html>

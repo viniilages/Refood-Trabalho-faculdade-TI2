@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Editar Perfil • ReFood</title>
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="hero-container">
+
+    <div class="hero-left">
+
+      <div class="logo-wrap">
+        <img src="logo.png" alt="ReFood">
+        <span>ReFood</span>
+      </div>
+
+      <div class="badge">
+        Atualize suas informações
+      </div>
+
+      <h1>
+        Editar
+        <span>Perfil</span>
+      </h1>
+
+      <p>
+        Mantenha seus dados atualizados para aproveitar todas as funcionalidades
+        da plataforma ReFood.
+      </p>
+
+    </div>
+
+    <div class="hero-right">
+
+      <div class="form-card">
+
+        <h2>Minha Conta</h2>
+
+        <div class="input-group">
+          <input type="text" id="nome" placeholder="Nome">
+        </div>
+
+        <div class="input-group">
+          <input type="email" id="email" placeholder="Email">
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="senha" placeholder="Digite apenas para alterar">
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="telefone" placeholder="Telefone">
+        </div>
+
+        <div class="input-group">
+          <input type="text" id="endereco" placeholder="Endereço">
+        </div>
+
+        <label class="file-upload">
+          Alterar foto
+          <input
+            type="file"
+            id="foto"
+            onchange="previewFoto(event)"
+          >
+        </label>
+
+        <img id="preview">
+
+        <button onclick="salvar()">
+          Salvar Alterações
+        </button>
+
+        <p class="footer-text">
+          <a href="perfilusuario.html">
+            Voltar para o perfil
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/editar.js"></script>
+
+</body>
+</html>

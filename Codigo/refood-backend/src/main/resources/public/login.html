@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login • ReFood</title>
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Fonte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- MESMO CSS DO CADASTRO -->
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="hero-container">
+
+    <!-- LADO ESQUERDO -->
+    <div class="hero-left">
+
+      <div class="logo-wrap">
+        <img src="logo.png" alt="ReFood">
+        <span>ReFood</span>
+      </div>
+
+      <div class="badge">
+        Bom te ver novamente!
+      </div>
+
+      <h1>
+        Faça seu
+        <span>login</span>
+      </h1>
+
+      <p>
+        Acesse sua conta para continuar ajudando a combater o desperdício
+        e aproveitar ofertas sustentáveis.
+      </p>
+
+    </div>
+
+    <!-- LADO DIREITO -->
+    <div class="hero-right">
+
+      <div class="form-card">
+
+        <h2>Entrar</h2>
+
+        <div class="input-group">
+          <input type="email" id="login-email" placeholder="E-mail" required>
+        </div>
+
+        <div class="input-group">
+          <input type="password" id="login-senha" placeholder="Senha" required>
+        </div>
+
+        <button onclick="login()">Entrar</button>
+
+        <p class="footer-text">
+          Não tem conta?
+          <a href="cadastro.html">Cadastre-se</a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/login.js"></script>
+</body>
+</html>

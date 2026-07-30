@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root{
+    --orange:#ff8a00;
+    --orange-dark:#e65100;
+    --orange-soft:#fff3e0;
+    --shadow:0 8px 24px rgba(0,0,0,.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:
+        radial-gradient(circle at top left,
+        rgba(255,138,0,.18),
+        transparent 35%),
+        linear-gradient(135deg,#fff8f0,#f8f9fb);
+    min-height:100vh;
+    color:#333;
+}
+
+.pagina-oferta{
+    max-width:1100px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* ===================== */
+/* TOPO */
+/* ===================== */
+
+.topo-oferta{
+    background:#fff;
+    padding:28px;
+    border-radius:22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:var(--shadow);
+    margin-bottom:25px;
+}
+
+.topo-esquerda{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logo-topo{
+    width:72px;
+}
+
+.badge-topo{
+    display:inline-block;
+    background:var(--orange-soft);
+    color:var(--orange-dark);
+    padding:6px 14px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:8px;
+}
+
+.topo-esquerda h1{
+    font-size:30px;
+    margin-bottom:4px;
+}
+
+.topo-esquerda p{
+    color:#666;
+}
+
+/* ===================== */
+/* BOTÕES */
+/* ===================== */
+
+.buscar-btn,
+.publicar-btn,
+.upload-box{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-size:15px;
+    font-weight:600;
+    transition:.25s;
+}
+
+.buscar-btn{
+    background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+    color:#fff;
+    padding:14px 24px;
+    border-radius:999px;
+}
+
+.buscar-btn:hover,
+.publicar-btn:hover{
+    transform:translateY(-2px);
+    filter:brightness(.97);
+}
+
+.upload-box{
+    background:var(--orange-soft);
+    color:var(--orange-dark);
+    padding:13px 22px;
+    border-radius:999px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.upload-box:hover{
+    background:#ffe5c4;
+}
+
+.upload-box input{
+    display:none;
+}
+
+.publicar-btn{
+    width:100%;
+    margin-top:25px;
+    padding:16px;
+    border-radius:999px;
+    background:linear-gradient(135deg,var(--orange),var(--orange-dark));
+    color:#fff;
+    font-size:16px;
+}
+
+/* ===================== */
+/* FORMULÁRIO */
+/* ===================== */
+
+.formulario-oferta{
+    background:#fff;
+    border-radius:22px;
+    padding:32px;
+    box-shadow:var(--shadow);
+}
+
+.grid-form{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.input-group label{
+    font-weight:600;
+    color:#444;
+}
+
+.input-group input,
+.input-group textarea{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-size:15px;
+    font-family:inherit;
+    transition:.2s;
+    resize:vertical;
+    background:#fff;
+}
+
+.input-group input:focus,
+.input-group textarea:focus,
+#descricaoImagem:focus{
+    outline:none;
+    border-color:var(--orange);
+    box-shadow:0 0 0 3px rgba(255,138,0,.15);
+}
+
+/* ===================== */
+/* ÁREA DE IMAGEM */
+/* ===================== */
+
+.upload-area{
+    margin-top:28px;
+    padding:22px;
+    background:#fafafa;
+    border:2px dashed #ffd2a0;
+    border-radius:18px;
+}
+
+#areaGerar{
+    margin-top:10px;
+}
+
+#descricaoImagem{
+    width:100%;
+    padding:14px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    font-family:inherit;
+    font-size:15px;
+    resize:vertical;
+}
+
+.preview-image{
+    width:100%;
+    max-height:320px;
+    object-fit:cover;
+    border-radius:16px;
+    margin-top:20px;
+    display:none;
+    box-shadow:0 4px 14px rgba(0,0,0,.15);
+}
+
+/* ===================== */
+/* RESPONSIVO */
+/* ===================== */
+
+@media (max-width: 900px){
+
+    .topo-oferta{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:20px;
+    }
+
+    .grid-form{
+        grid-template-columns:1fr;
+    }
+
+    .topo-esquerda{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .logo-topo{
+        width:60px;
+    }
+}
+
+@media (max-width:600px){
+
+    .pagina-oferta{
+        padding:12px;
+        margin:20px auto;
+    }
+
+    .formulario-oferta,
+    .topo-oferta{
+        padding:20px;
+    }
+
+    .topo-esquerda h1{
+        font-size:24px;
+    }
+
+    .upload-area > div:first-child{
+        flex-direction:column;
+    }
+}

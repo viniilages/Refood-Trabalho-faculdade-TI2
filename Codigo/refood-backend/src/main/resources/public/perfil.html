@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Finalizar Perfil • ReFood</title>
+
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/cadastro.css">
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="hero-container">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+
+      <div class="logo-wrap">
+        <img src="logo.png">
+        <span>ReFood</span>
+      </div>
+
+      <div class="badge">
+        Etapa 2 de 2 • Finalizar Perfil
+      </div>
+
+      <h1>
+        Dê identidade
+        <span>à sua loja</span>
+      </h1>
+
+      <p>
+        Complete seu perfil com foto, horários de funcionamento
+        e uma breve descrição.
+      </p>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="hero-right">
+
+      <div class="form-card">
+
+        <h2>Finalizar Perfil</h2>
+
+        <label class="file-upload">
+          Adicionar logo/foto da loja
+          <input type="file" id="foto-loja" accept="image/*" onchange="previewFoto(event)">
+        </label>
+
+        <img id="preview">
+
+        <div class="input-group">
+          <input type="time" id="horarioComeco">
+        </div>
+
+        <div class="input-group">
+          <input type="time" id="horarioFim">
+        </div>
+
+        <div class="input-group">
+          <textarea
+            id="descricao-loja"
+            placeholder="Breve descrição da sua loja..."
+            style="width:100%;padding:14px;border-radius:14px;border:none;font-family:'Poppins';height:90px;resize:none;"
+          ></textarea>
+        </div>
+
+        <button onclick="cadastrarEstabelecimento()">
+          Finalizar Cadastro ✔
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/estabelecimento.js"></script>
+</body>
+</html>

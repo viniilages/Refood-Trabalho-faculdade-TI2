@@ -1,0 +1,214 @@
+/* Página pública do estabelecimento na visão do usuário */
+
+.perfil-publico-topbar {
+    justify-content: flex-end;
+}
+
+.perfil-estabelecimento-hero {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 28px;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 18px 45px rgba(0,0,0,0.08);
+}
+
+.perfil-estabelecimento-foto-wrap {
+    width: 240px;
+    height: 240px;
+    border-radius: 32px;
+    overflow: hidden;
+    background: #f1f1f1;
+    border: 4px solid rgba(76,175,80,0.18);
+    box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+.perfil-estabelecimento-foto-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.perfil-estabelecimento-info h2 {
+    margin: 14px 0 10px;
+    font-size: 42px;
+    color: #1f2d24;
+}
+
+.perfil-descricao {
+    max-width: 850px;
+    line-height: 1.7;
+    color: #56625b !important;
+    margin-bottom: 22px !important;
+}
+
+.perfil-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.perfil-info-card {
+    background: #f5faf6;
+    border: 1px solid rgba(76,175,80,0.13);
+    border-radius: 18px;
+    padding: 16px;
+}
+
+.perfil-info-card span {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.perfil-info-card strong {
+    color: #233128;
+    font-size: 14px;
+    word-break: break-word;
+}
+
+.perfil-filtros {
+    background: #ffffff;
+}
+
+#buscaOfertaPerfil {
+    width: 100%;
+    padding: 15px 16px;
+    border: none;
+    outline: none;
+    border-radius: 16px;
+    background: #f0f0f0;
+    color: #111;
+}
+
+.perfil-ofertas-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 22px 26px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+}
+
+.perfil-ofertas-cabecalho h2 {
+    margin: 12px 0 0;
+    color: #1f2d24;
+}
+
+#totalOfertasPerfil {
+    background: rgba(76,175,80,0.1);
+    color: #2e7d32;
+    padding: 12px 18px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.perfil-ofertas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.perfil-offer-card {
+    min-width: 0 !important;
+    flex: initial !important;
+    border-radius: 24px !important;
+}
+
+.perfil-offer-card .offer-image {
+    height: 210px;
+}
+
+.perfil-offer-card .offer-content {
+    padding: 18px;
+}
+
+.offer-category {
+    display: inline-flex;
+    background: rgba(76,175,80,0.1);
+    color: #2e7d32;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.perfil-offer-card h3 {
+    margin: 8px 0 8px;
+    color: #1f2d24;
+    font-size: 22px;
+}
+
+.perfil-offer-card .descricao {
+    color: #5d6861;
+    line-height: 1.5;
+    min-height: 48px;
+}
+
+.perfil-oferta-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.perfil-oferta-meta span {
+    background: #f6f6f6;
+    color: #4f5c54;
+    border-radius: 12px;
+    padding: 9px 11px;
+    font-size: 13px;
+}
+
+.perfil-empty {
+    grid-column: 1 / -1;
+}
+
+.empresa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 999px;
+    padding: 4px 8px 4px 4px;
+    transition: 0.2s;
+}
+
+.empresa-link:hover {
+    background: rgba(76,175,80,0.1);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 850px) {
+    .perfil-estabelecimento-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-estabelecimento-foto-wrap {
+        width: 180px;
+        height: 180px;
+    }
+
+    .perfil-estabelecimento-info h2 {
+        font-size: 32px;
+    }
+
+    .perfil-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .perfil-ofertas-cabecalho {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

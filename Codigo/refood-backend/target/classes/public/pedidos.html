@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos - ReFood</title>
+  <link rel="stylesheet" href="css/ofertaN.css">
+</head>
+<body class="catalog-body">
+
+<header class="catalog-topbar">
+  <div class="brand-inline">
+    <img src="logo.png" alt="Logo">
+    <div>
+      <h1>ReFood</h1>
+      <p>Retirada de pedidos</p>
+    </div>
+  </div>
+
+  <div class="topbar-right">
+    <a href="ofertas.html" class="meus-pedidos-btn">Ofertas</a>
+    <a href="perfilusuario.html" class="meus-pedidos-btn">Perfil</a>
+  </div>
+</header>
+
+<main class="catalog-page">
+
+  <section class="hero-banner">
+    <div>
+      <span class="section-badge">Gerenciamento de pedidos</span>
+      <h2>Acompanhe seus pedidos em tempo real</h2>
+      <p>Veja códigos, tempo restante e status.</p>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat-card">
+        <strong id="contadorPedidos">0</strong>
+        <span>Total</span>
+      </div>
+
+      <div class="hero-stat-card">
+        <strong id="contadorAtivos">0</strong>
+        <span>Ativos</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="filter-panel">
+    <div class="filter-strip">
+      <button class="chip active" data-status="TODOS" onclick="filtrarStatus('TODOS')">Todos</button>
+     <button class="chip" data-status="PENDENTE" onclick="filtrarStatus('PENDENTE')">
+    Pendentes
+</button>
+      <button class="chip" data-status="RETIRADO" onclick="filtrarStatus('RETIRADO')">Retirados</button>
+     
+    </div>
+  </section>
+
+  <section class="catalog-grid" id="listaPedidos"></section>
+
+</main>
+
+
+
+<script src="js/pedidos.js"></script>
+</body>
+</html>

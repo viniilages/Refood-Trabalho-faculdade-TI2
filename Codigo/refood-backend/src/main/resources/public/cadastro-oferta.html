@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Oferta</title>
+
+    <link rel="stylesheet" href="css/cadastroOferta.css">
+</head>
+
+<body class="cadastro-body" onload="inicializarCadastroPage()">
+
+<div class="pagina-oferta">
+
+    <!-- HEADER -->
+    <div class="topo-oferta">
+        <div class="topo-esquerda">
+            <img src="logo.png" class="logo-topo">
+            <div>
+                <span class="badge-topo">Área da empresa</span>
+                <h1>Nova oferta</h1>
+                <p>Publique ofertas com desconto para evitar desperdícios.</p>
+            </div>
+        </div>
+
+        <button class="buscar-btn" onclick="abrirBuscaProdutos()">
+            Buscar produto
+        </button>
+    </div>
+
+    <!-- PRODUTOS SELECIONADOS -->
+    <div id="produtoSelecionadoCard" class="produto-selecionado hidden"></div>
+
+    <!-- FORMULÁRIO -->
+    <div class="formulario-oferta">
+        <div class="grid-form">
+
+            <div class="input-group">
+                <label>Nome da oferta</label>
+                <input type="text" id="of_nome" placeholder="Ex: Combo surpresa">
+            </div>
+
+            <div class="input-group">
+                <label>Status</label>
+                <select id="of_status">
+                    <option value="ATIVA">ATIVA</option>
+                    <option value="INATIVA">INATIVA</option>
+                    <option value="RASCUNHO">RASCUNHO</option>
+                </select>
+            </div>
+
+            <div class="input-group" style="grid-column:2; grid-row:1/span 2;">
+                <label>Descrição</label>
+                <textarea id="of_descricao" placeholder="Descrição da oferta"></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Categoria</label>
+                <select id="of_tipo">
+                    <option value="">Selecione</option>
+                    <option value="Padaria">Padaria</option>
+                    <option value="Doces">Doces</option>
+                    <option value="Marmita">Marmita</option>
+                    <option value="Lanches">Lanches</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Preço base</label>
+                <input type="number" id="of_preco_base" step="0.01">
+            </div>
+
+            <div class="input-group">
+                <label>Preço promocional</label>
+                <input type="number" id="of_preco_promocional" step="0.01">
+            </div>
+
+            <div class="input-group">
+                <label>Quantidade</label>
+                <input type="number" id="of_quantidade">
+            </div>
+
+            <div class="input-group">
+                <label>Validade</label>
+                <input type="date" id="of_validade">
+            </div>
+
+            <div class="input-group">
+                <label>Horário limite</label>
+                <input type="number" id="of_horario" min="1" placeholder="Horas para retirada">
+            </div>
+
+        </div>
+
+        <div class="upload-area">
+            <label class="upload-box">
+                Escolher imagem
+                <input type="file" id="of_foto" accept="image/*"
+                       onchange="previewImagem(event, 'previewOferta')">
+            </label>
+            <img id="previewOferta" class="preview-image">
+        </div>
+
+        <button class="publicar-btn" onclick="salvarOfertaAlinhada()">
+            Publicar oferta
+        </button>
+    </div>
+</div>
+
+<!-- MODAL PRODUTOS -->
+<div class="modal-produtos hidden" id="modalProdutos">
+    <div class="modal-content">
+
+        <div class="modal-topo">
+            <div>
+                <span class="badge-modal">Produtos</span>
+                <h2>Buscar produtos</h2>
+            </div>
+            <button class="fechar-btn" onclick="fecharBuscaProdutos()">×</button>
+        </div>
+
+        <input type="text" id="buscaProduto" placeholder="Digite o nome do produto">
+
+        <div id="listaProdutos" class="lista-produtos"></div>
+    </div>
+</div>
+
+<script>
+let produtos = [];
+let produtosSelecionados = [];
+
+/* ========================= */
+/* INIT */
+/* ========================= */
+async function inicializarCadastroPage() {
+
+    document
+        .getElementById("buscaProduto")
+        .addEventListener(
+            "input",
+            filtrarProdutos
+        );
+
+    await carregarProdutos();
+
+    carregarDadosEdicao();
+}
+/* ========================= */
+/* CARREGAR PRODUTOS */
+/* ========================= */
+async function carregarProdutos() {
+
+    try {
+
+        const res = await fetch("http://localhost:4567/produtos");
+
+        if (!res.ok) {
+            throw new Error("Erro ao carregar produtos");
+        }
+
+        produtos = await res.json();
+
+        console.log("Produtos carregados:", produtos);
+
+    } catch (erro) {
+
+        console.error(erro);
+        alert("Erro ao carregar produtos.");
+
+    }
+}
+
+function carregarDadosEdicao() {
+
+    const oferta =
+        JSON.parse(
+            localStorage.getItem(
+                "ofertaEditando"
+            )
+        );
+        console.log(oferta);
+
+    if (!oferta) return;
+
+    document.getElementById("of_nome").value =
+        oferta.nome || "";
+
+    document.getElementById("of_descricao").value =
+        oferta.descricao || "";
+
+    document.getElementById("of_tipo").value =
+        oferta.tipo || "";
+
+    document.getElementById("of_status").value =
+        oferta.status || "ATIVA";
+
+    document.getElementById("of_preco_base").value =
+        oferta.preco_base || "";
+
+    document.getElementById("of_preco_promocional").value =
+        oferta.preco_promocional || "";
+
+    document.getElementById("of_quantidade").value =
+        oferta.quantidade || "";
+
+    document.getElementById("of_validade").value =
+        oferta.validade || "";
+
+    document.getElementById("of_horario").value =
+        oferta.horario_limite || "";
+        if (oferta.produtosSelecionados) {
+
+    produtosSelecionados =
+        oferta.produtosSelecionados
+            .map(relacao =>
+                produtos.find(
+                    p => p.id == relacao.produto_id
+                )
+            )
+            .filter(p => p);
+
+    console.log(
+        "Produtos convertidos:",
+        produtosSelecionados
+    );
+
+    atualizarProdutosSelecionados();
+}
+
+if (oferta.foto) {
+
+    const img =
+        document.getElementById(
+            "previewOferta"
+        );
+
+    img.src =
+        "http://localhost:4567/imagens/" +
+        oferta.foto;
+
+    img.style.display = "block";
+}
+}
+/* ========================= */
+/* ABRIR MODAL */
+/* ========================= */
+function abrirBuscaProdutos() {
+
+    console.log("Modal aberto");
+    console.log("Produtos:", produtos.length);
+
+    document.getElementById("modalProdutos")
+        .classList.remove("hidden");
+
+    document.getElementById("buscaProduto").value = "";
+
+    renderizarProdutos(produtos);
+}
+
+/* ========================= */
+/* FECHAR MODAL */
+/* ========================= */
+function fecharBuscaProdutos() {
+
+    document.getElementById("modalProdutos")
+        .classList.add("hidden");
+}
+
+/* ========================= */
+/* FILTRO */
+/* ========================= */
+function filtrarProdutos() {
+
+    const busca = document
+        .getElementById("buscaProduto")
+        .value
+        .toLowerCase()
+        .trim();
+
+    if (busca === "") {
+
+        renderizarProdutos(produtos);
+        return;
+    }
+
+    const filtrados = produtos.filter(produto =>
+        (produto.nome || "")
+            .toLowerCase()
+            .includes(busca)
+    );
+
+    renderizarProdutos(filtrados);
+}
+
+/* ========================= */
+/* RENDERIZAR PRODUTOS */
+/* ========================= */
+function renderizarProdutos(lista) {
+
+    const container =
+        document.getElementById("listaProdutos");
+
+    container.innerHTML = "";
+
+    if (!lista || lista.length === 0) {
+
+        container.innerHTML = `
+            <div class="sem-produtos">
+                Nenhum produto encontrado
+            </div>
+        `;
+
+        return;
+    }
+
+    lista.forEach(produto => {
+
+        const imagem = produto.foto
+            ? `http://localhost:4567/imagens/${produto.foto}`
+            : "semfoto.png";
+
+        const card = document.createElement("div");
+
+        card.className = "produto-card";
+
+        card.innerHTML = `
+            <img
+                src="${imagem}"
+                class="produto-imagem"
+                onerror="this.src='semfoto.png'"
+            >
+
+            <div class="produto-info">
+
+                <h3>
+                    ${produto.nome || "Produto sem nome"}
+                </h3>
+
+                <p>
+                    ${produto.descricao || "Sem descrição"}
+                </p>
+
+                <button
+                    onclick="selecionarProduto(${produto.id})">
+                    Selecionar
+                </button>
+
+            </div>
+        `;
+
+        container.appendChild(card);
+    });
+}
+
+/* ========================= */
+/* SELECIONAR PRODUTO */
+/* ========================= */
+function selecionarProduto(id) {
+
+    const produto =
+        produtos.find(p => p.id === id);
+
+    if (!produto) return;
+
+    if (
+        produtosSelecionados.some(
+            p => p.id === id
+        )
+    ) {
+        return;
+    }
+
+    produtosSelecionados.push(produto);
+
+    atualizarProdutosSelecionados();
+
+    fecharBuscaProdutos();
+}
+
+/* ========================= */
+/* PRODUTOS SELECIONADOS */
+/* ========================= */
+function atualizarProdutosSelecionados() {
+
+    const container =
+        document.getElementById(
+            "produtoSelecionadoCard"
+        );
+
+    container.innerHTML = "";
+
+    if (produtosSelecionados.length === 0) {
+
+        container.classList.add("hidden");
+        return;
+    }
+
+    container.classList.remove("hidden");
+
+    produtosSelecionados.forEach(produto => {
+
+        const imagem = produto.foto
+            ? `http://localhost:4567/imagens/${produto.foto}`
+            : "semfoto.png";
+
+        container.innerHTML += `
+            <div class="produto-selecionado-item">
+
+                <img src="${imagem}">
+
+                <div>
+                    <h3>${produto.nome}</h3>
+                    <p>${produto.descricao || ""}</p>
+                </div>
+
+                <button
+                    onclick="removerProdutoSelecionado(${produto.id})">
+                    ×
+                </button>
+
+            </div>
+        `;
+    });
+}
+
+/* ========================= */
+/* REMOVER PRODUTO */
+/* ========================= */
+function removerProdutoSelecionado(id) {
+
+    produtosSelecionados =
+        produtosSelecionados.filter(
+            p => p.id !== id
+        );
+
+    atualizarProdutosSelecionados();
+}
+
+/* ========================= */
+/* PREVIEW */
+/* ========================= */
+function previewImagem(evento, id) {
+
+    const arquivo =
+        evento.target.files[0];
+
+    if (!arquivo) return;
+
+    const img =
+        document.getElementById(id);
+
+    img.src =
+        URL.createObjectURL(arquivo);
+
+    img.style.display = "block";
+}
+async function salvarOfertaAlinhada() {
+
+    try {
+
+        if (produtosSelecionados.length === 0) {
+
+            alert(
+                "Selecione pelo menos um produto."
+            );
+
+            return;
+        }
+
+        const ofertaEditando =
+            JSON.parse(
+                localStorage.getItem(
+                    "ofertaEditando"
+                )
+            );
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "nome",
+            document.getElementById(
+                "of_nome"
+            ).value
+        );
+
+        formData.append(
+            "descricao",
+            document.getElementById(
+                "of_descricao"
+            ).value
+        );
+
+        formData.append(
+            "tipo",
+            document.getElementById(
+                "of_tipo"
+            ).value
+        );
+
+        formData.append(
+            "preco_base",
+            document.getElementById(
+                "of_preco_base"
+            ).value
+        );
+
+        formData.append(
+            "preco_promocional",
+            document.getElementById(
+                "of_preco_promocional"
+            ).value
+        );
+
+        formData.append(
+            "quantidade",
+            document.getElementById(
+                "of_quantidade"
+            ).value
+        );
+
+        formData.append(
+            "validade",
+            document.getElementById(
+                "of_validade"
+            ).value
+        );
+
+        formData.append(
+            "status",
+            document.getElementById(
+                "of_status"
+            ).value
+        );
+
+        formData.append(
+            "horario_limite",
+            document.getElementById(
+                "of_horario"
+            ).value
+        );
+
+        const estabelecimento =
+            JSON.parse(
+                localStorage.getItem(
+                    "estabelecimentoLogado"
+                )
+            );
+
+        formData.append(
+            "fornecedor_id",
+            estabelecimento.id
+        );
+
+        produtosSelecionados.forEach(
+            produto => {
+
+                formData.append(
+                    "produtos_ids",
+                    produto.id
+                );
+            }
+        );
+
+        /* FOTO NOVA */
+
+        const arquivo =
+            document.getElementById(
+                "of_foto"
+            ).files[0];
+
+        if (arquivo) {
+
+            formData.append(
+                "foto",
+                arquivo
+            );
+        }
+
+        /* FOTO ANTIGA */
+
+        if (
+            ofertaEditando &&
+            ofertaEditando.foto
+        ) {
+
+            formData.append(
+                "foto_atual",
+                ofertaEditando.foto
+            );
+        }
+
+        /* NOVA OU EDIÇÃO */
+
+        let url =
+            "http://localhost:4567/oferta";
+
+        let metodo =
+            "POST";
+
+        if (ofertaEditando) {
+
+            url =
+                `http://localhost:4567/oferta/${ofertaEditando.id}`;
+
+            metodo =
+                "PUT";
+        }
+
+        const resposta =
+            await fetch(url, {
+
+                method: metodo,
+                body: formData
+            });
+
+        const texto =
+            await resposta.text();
+
+        console.log(texto);
+
+        if (!resposta.ok) {
+
+            throw new Error(texto);
+        }
+
+        alert(
+
+            ofertaEditando
+
+            ?
+
+            "Oferta atualizada com sucesso!"
+
+            :
+
+            "Oferta cadastrada com sucesso!"
+        );
+
+        localStorage.removeItem(
+            "ofertaEditando"
+        );
+
+        window.location.href =
+            "ofertasEmpresa.html";
+
+    } catch (erro) {
+
+        console.error(erro);
+
+        alert(
+            "Erro: " +
+            erro.message
+        );
+    }
+}
+</script>
+</body>
+</html>

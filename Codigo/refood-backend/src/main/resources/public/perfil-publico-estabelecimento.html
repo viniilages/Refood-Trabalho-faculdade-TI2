@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil do Estabelecimento - ReFood</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="css/perfilPublico.css">
+</head>
+<body class="catalog-body" onload="inicializarPerfilPublicoEstabelecimento()">
+
+    <header class="catalog-topbar">
+        <div class="brand-inline">
+            <img src="logo.png" alt="Logo ReFood">
+            <div>
+                <h1>ReFood</h1>
+                <p>Perfil do estabelecimento</p>
+            </div>
+        </div>
+
+        <div class="topbar-right perfil-publico-topbar">
+            <button class="chip" onclick="window.location.href='ofertas.html'">
+                Voltar para ofertas
+            </button>
+          <a href="perfilusuario.html" class="user-bubble">
+
+    <img
+    id="fotoUsuarioHeader"
+    src="user-avatar.jpg"
+    alt="Perfil do usuário"
+>
+</a>
+        </div>
+    </header>
+
+    <main class="catalog-page">
+        <section class="perfil-estabelecimento-hero">
+            <div class="perfil-estabelecimento-foto-wrap">
+                <img id="fotoEstabelecimento" src="logo.png" alt="Foto do estabelecimento">
+            </div>
+
+            <div class="perfil-estabelecimento-info">
+                <span class="section-badge">Estabelecimento parceiro</span>
+                <h2 id="nomeEstabelecimento">Carregando...</h2>
+                <p id="descricaoEstabelecimento" class="perfil-descricao">
+                    Aguarde enquanto carregamos os dados do estabelecimento.
+                </p>
+
+                <div class="perfil-info-grid">
+                    <div class="perfil-info-card">
+                        <span>Endereço</span>
+                        <strong id="enderecoEstabelecimento">-</strong>
+                    </div>
+
+                    <div class="perfil-info-card">
+                        <span>Telefone</span>
+                        <strong id="telefoneEstabelecimento">-</strong>
+                    </div>
+
+                    <div class="perfil-info-card">
+                        <span>Email</span>
+                        <strong id="emailEstabelecimento">-</strong>
+                    </div>
+
+                    <div class="perfil-info-card">
+                        <span>Horário</span>
+                        <strong id="horarioEstabelecimento">-</strong>
+                    </div>
+                    <div class="perfil-info-card">
+    <span>Avaliação</span>
+
+    <strong id="mediaEstabelecimento">
+        Carregando...
+    </strong>
+</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="filter-panel perfil-filtros">
+            <div class="filter-strip" id="filtrosCategoriaPerfil">
+                <button class="chip active" onclick="selecionarCategoriaPerfil('', this)">
+                    Todas
+                </button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Marmita', this)">Marmita</button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Padaria', this)">Padaria</button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Lanches', this)">Lanches</button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Salgados', this)">Salgados</button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Doces', this)">Doces</button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Hortifruti', this)">Hortifruti</button>
+                <button class="chip" onclick="selecionarCategoriaPerfil('Outros', this)">Outros</button>
+            </div>
+
+            <div class="price-filter-wrap">
+                <input
+                    type="text"
+                    id="buscaOfertaPerfil"
+                    placeholder="Buscar oferta deste estabelecimento"
+                    oninput="renderizarOfertasPerfil()"
+                >
+            </div>
+        </section>
+
+        <section class="perfil-ofertas-cabecalho">
+            <div>
+                <span class="section-badge">Ofertas disponíveis</span>
+                <h2>Ofertas deste estabelecimento</h2>
+            </div>
+            <strong id="totalOfertasPerfil">0 ofertas</strong>
+        </section>
+
+        <section id="listaOfertasPerfil" class="perfil-ofertas-grid"></section>
+    </main>
+
+    <script src="perfil-publico-estabelecimento.js"></script>
+    
+    <div id="modalOfertaPerfil" class="modal hidden">
+  <div class="modal-card modal-card-detail">
+
+    <button class="close-btn" onclick="fecharModalPerfil()">×</button>
+
+    <div id="detalhesOfertaPerfil"></div>
+
+  </div>
+</div>
+</body>
+</html>

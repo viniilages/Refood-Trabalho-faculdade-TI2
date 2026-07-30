@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <title>
+    Editar Estabelecimento • ReFood
+  </title>
+
+  <link
+    rel="icon"
+    type="image/png"
+    href="logo.png"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin
+  >
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="css/cadastro.css"
+  >
+
+</head>
+
+<body>
+
+<section class="hero">
+
+  <div class="hero-container">
+
+    <!-- LEFT -->
+
+    <div class="hero-left">
+
+      <div class="logo-wrap">
+
+        <img src="logo.png">
+
+        <span>
+          ReFood
+        </span>
+
+      </div>
+
+      <div class="badge">
+        Atualize os dados da sua loja
+      </div>
+
+      <h1>
+
+        Editar
+        <span>Perfil</span>
+
+      </h1>
+
+      <p>
+
+        Mantenha os dados do estabelecimento
+        atualizados para publicar ofertas
+        corretamente.
+
+      </p>
+
+    </div>
+
+    <!-- RIGHT -->
+
+    <div class="hero-right">
+
+      <div class="form-card">
+
+        <h2>
+          Minha Loja
+        </h2>
+
+        <div class="input-group">
+
+          <input
+            type="text"
+            id="nome"
+            placeholder="Nome do estabelecimento"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <input
+            type="text"
+            id="cnpj"
+            placeholder="CNPJ"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <input
+            type="text"
+            id="telefone"
+            placeholder="Telefone"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Email"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+<input
+type="password"
+id="senha"
+placeholder="Digite apenas para alterar"
+>
+        </div>
+
+        <div class="input-group">
+
+          <input
+            type="text"
+            id="endereco"
+            placeholder="Endereço"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <input
+            type="time"
+            id="horarioComeco"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <input
+            type="time"
+            id="horarioFim"
+          >
+
+        </div>
+
+        <div class="input-group">
+
+          <textarea
+            id="descricao"
+            placeholder="Descrição da loja"
+            style="
+              width:100%;
+              padding:14px;
+              border-radius:14px;
+              border:none;
+              font-family:'Poppins';
+              height:90px;
+              resize:none;
+            "
+          ></textarea>
+
+        </div>
+
+        <label class="file-upload">
+
+          Alterar foto/logo
+
+          <input
+            type="file"
+            id="foto"
+            accept="image/*"
+            onchange="previewFoto(event)"
+          >
+
+        </label>
+
+        <img id="preview">
+
+        <button onclick="salvar()">
+          Salvar Alterações
+        </button>
+
+        <p class="footer-text">
+
+          <a href="perfil-estabelecimento.html">
+            Voltar ao perfil
+          </a>
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="js/editarEmpresa.js"></script>
+
+</body>
+</html>
+

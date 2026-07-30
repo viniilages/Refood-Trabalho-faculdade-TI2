@@ -1,0 +1,2248 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root{
+  --green:#4caf50;
+  --green-dark:#2e7d32;
+  --orange:#ff7a18;
+  --text:#1f2d24;
+  --muted:#60706a;
+  --bg:#f5f7f6;
+  --white:#ffffff;
+  --shadow:0 18px 45px rgba(0,0,0,0.12);
+}
+
+
+/* =========================
+   RESET
+========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body.catalog-body{
+
+  font-family:'Poppins',sans-serif;
+
+  background:
+  radial-gradient(
+    circle at top left,
+    rgba(76,175,80,.12),
+    transparent 35%
+  ),
+
+  radial-gradient(
+    circle at bottom right,
+    rgba(255,122,24,.15),
+    transparent 35%
+  ),
+
+  linear-gradient(
+    135deg,
+    #f8fffa,
+    #eef8ef
+  );
+
+  min-height:100vh;
+}
+
+
+/* =========================
+   TOPBAR
+========================= */
+
+.catalog-topbar{
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  padding:20px 8%;
+
+  position:sticky;
+  top:0;
+
+  z-index:999;
+
+  background:
+  rgba(255,255,255,.85);
+
+  backdrop-filter:blur(18px);
+
+  border-bottom:
+  1px solid rgba(0,0,0,.05);
+}
+
+
+.brand-inline{
+
+  display:flex;
+  align-items:center;
+  gap:14px;
+
+}
+
+
+.brand-inline img{
+
+  width:60px;
+
+}
+
+
+.brand-inline h1{
+
+  font-size:26px;
+  color:var(--green-dark);
+
+}
+
+
+.brand-inline p{
+
+  font-size:13px;
+  color:var(--muted);
+
+}
+
+
+
+.topbar-right{
+
+  display:flex;
+  align-items:center;
+  gap:15px;
+
+}
+
+
+
+.search-box input{
+
+  width:320px;
+
+  padding:14px 20px;
+
+  border:none;
+  outline:none;
+
+  border-radius:18px;
+
+  background:white;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,.08);
+
+  transition:.25s;
+
+}
+
+
+
+.search-box input:focus{
+
+  transform:translateY(-2px);
+
+  box-shadow:
+  0 15px 35px rgba(76,175,80,.15);
+
+}
+
+
+
+.meus-pedidos-btn{
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--green),
+    var(--green-dark)
+  );
+
+  color:white;
+
+  padding:12px 18px;
+
+  border-radius:16px;
+
+  font-weight:600;
+
+  text-decoration:none;
+
+}
+
+
+
+.user-bubble img{
+
+  width:42px;
+  height:42px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:
+  2px solid var(--green);
+
+}
+
+
+
+/* =========================
+   HERO
+========================= */
+
+
+.hero-banner{
+
+  margin:40px 8%;
+
+  background:
+  rgba(255,255,255,.75);
+
+  backdrop-filter:blur(18px);
+
+  border-radius:32px;
+
+  padding:40px;
+
+  box-shadow:var(--shadow);
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:40px;
+
+}
+
+
+
+.section-badge{
+
+  display:inline-block;
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  background:
+  rgba(76,175,80,.12);
+
+  color:var(--green-dark);
+
+  font-weight:600;
+
+  margin-bottom:20px;
+
+}
+
+
+
+.hero-banner h2{
+
+  font-size:34px;
+
+  max-width:520px;
+
+}
+
+
+
+.hero-stats{
+
+  display:flex;
+
+  gap:20px;
+
+}
+
+
+
+.hero-stat-card{
+
+  background:white;
+
+  border-radius:22px;
+
+  padding:20px 26px;
+
+  text-align:center;
+
+  box-shadow:var(--shadow);
+
+}
+
+
+
+.hero-stat-card strong{
+
+  font-size:28px;
+
+  color:var(--green-dark);
+
+}
+
+
+
+.hero-stat-card span{
+
+  font-size:13px;
+
+  color:var(--muted);
+
+}
+
+
+
+/* =========================
+   FILTROS
+========================= */
+
+
+.filter-panel{
+
+  margin:25px 8%;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+}
+
+
+
+.filter-strip{
+
+  display:flex;
+
+  gap:10px;
+
+  flex-wrap:wrap;
+
+}
+
+
+
+.chip{
+
+  padding:10px 18px;
+
+  border-radius:999px;
+
+  border:none;
+
+  background:white;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  box-shadow:var(--shadow);
+
+}
+
+
+
+.chip.active{
+
+  background:
+  linear-gradient(
+    135deg,
+    var(--green),
+    var(--green-dark)
+  );
+
+  color:white;
+
+}
+
+
+
+.filtros-preco{
+
+  display:flex;
+
+  gap:15px;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+}
+
+
+
+.filtro-preco{
+
+  border:none;
+
+  padding:12px 25px;
+
+  border-radius:50px;
+
+  background:#f1f1f1;
+
+  color:#333;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  box-shadow:
+  0 3px 8px rgba(0,0,0,.12);
+
+  transition:.2s;
+
+}
+
+
+
+.filtro-preco:hover{
+
+  transform:translateY(-3px);
+
+  background:#e8f5e9;
+
+}
+
+
+
+.filtro-preco.ativo{
+
+  background:var(--green);
+
+  color:white;
+
+}
+
+
+
+@media(max-width:900px){
+
+  .hero-banner{
+
+    flex-direction:column;
+
+    text-align:center;
+
+  }
+
+
+  .filter-panel{
+
+    flex-direction:column;
+
+  }
+
+}
+
+
+/* =========================
+   CARROSSEL OFERTAS
+========================= */
+
+
+.carousel-wrap{
+
+  margin:30px 8%;
+
+  position:relative;
+
+}
+
+
+
+.carousel-track{
+
+  display:flex;
+
+  gap:25px;
+
+  overflow-x:auto;
+
+  scroll-behavior:smooth;
+
+  padding:15px 5px 25px;
+
+  align-items:stretch;
+
+}
+
+
+
+.carousel-track::-webkit-scrollbar{
+
+  display:none;
+
+}
+
+
+
+/* =========================
+   CARD OFERTA
+========================= */
+
+
+.offer-card{
+
+  min-width:290px;
+
+  max-width:290px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:space-between;
+
+
+  background:white;
+
+  border-radius:32px;
+
+  overflow:hidden;
+
+  padding:18px;
+
+
+  box-shadow:
+
+  0 15px 35px rgba(0,0,0,.10);
+
+
+  transition:.3s;
+
+  cursor:pointer;
+
+}
+
+
+
+.offer-card:hover{
+
+  transform:translateY(-8px);
+
+
+  box-shadow:
+
+  0 25px 55px rgba(46,125,50,.25);
+
+}
+
+
+
+/* =========================
+   EMPRESA NO CARD
+========================= */
+
+
+.empresa-header{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:10px;
+
+  background:#f7faf7;
+
+  padding:10px;
+
+  border-radius:18px;
+
+  margin-bottom:10px;
+
+}
+
+
+
+.empresa-foto{
+
+  width:42px;
+
+  height:42px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:2px solid var(--green);
+
+}
+
+
+
+.empresa-info{
+
+  flex:1;
+
+}
+
+
+
+.empresa-topo{
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+}
+
+
+
+.empresa-nome{
+
+  font-size:15px;
+
+  font-weight:700;
+
+  color:var(--green-dark);
+
+}
+
+
+
+/* =========================
+   STATUS
+========================= */
+
+
+.badge-status{
+
+  font-size:11px;
+
+  padding:5px 12px;
+
+  border-radius:999px;
+
+  font-weight:700;
+
+  white-space:nowrap;
+
+}
+
+
+
+.badge-status.aberto{
+
+  background:#dcfce7;
+
+  color:#15803d;
+
+}
+
+
+
+.badge-status.fechado{
+
+  background:#fee2e2;
+
+  color:#b91c1c;
+
+}
+
+
+
+/* =========================
+   IMAGEM OFERTA
+========================= */
+
+
+.offer-image{
+
+  width:100%;
+
+  height:180px;
+
+  object-fit:cover;
+
+  border-radius:24px;
+
+  margin:10px 0;
+
+}
+
+
+
+/* =========================
+   CONTEÚDO CARD
+========================= */
+
+
+.offer-content{
+
+  display:flex;
+
+  flex-direction:column;
+
+  flex:1;
+
+}
+
+
+
+.offer-content h3{
+
+  font-size:20px;
+
+  font-weight:700;
+
+  color:var(--text);
+
+  margin-bottom:6px;
+
+}
+
+
+
+.offer-content .descricao{
+
+  font-size:13px;
+
+  color:var(--muted);
+
+  line-height:1.4;
+
+}
+
+
+
+.info-extra{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:5px;
+
+  margin-top:15px;
+
+  font-size:12px;
+
+  color:var(--muted);
+
+}
+
+
+
+/* =========================
+   PREÇOS
+========================= */
+
+
+.precos{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  margin-top:15px;
+
+}
+
+
+
+.preco-base{
+
+  font-size:14px;
+
+  color:#999;
+
+  text-decoration:line-through;
+
+}
+
+
+
+.preco-promo{
+
+  background:#e8f5e9;
+
+  padding:8px 14px;
+
+  border-radius:999px;
+
+  color:#2e7d32;
+
+  font-size:20px;
+
+  font-weight:800;
+
+}
+
+
+
+/* =========================
+   BOTÃO CARD
+========================= */
+
+
+.offer-card button{
+
+  margin-top:15px;
+
+  padding:12px;
+
+  border:none;
+
+  border-radius:14px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  color:white;
+
+
+  background:
+
+  linear-gradient(
+
+    135deg,
+
+    var(--green),
+
+    var(--green-dark)
+
+  );
+
+}
+
+
+
+/* =========================
+   BOTÕES CARROSSEL
+========================= */
+
+
+.carousel-btn{
+
+  position:absolute;
+
+  top:50%;
+
+  transform:translateY(-50%);
+
+  width:48px;
+
+  height:48px;
+
+  border:none;
+
+  border-radius:50%;
+
+  background:
+
+  linear-gradient(
+
+    135deg,
+
+    var(--green),
+
+    var(--green-dark)
+
+  );
+
+  color:white;
+
+  font-size:26px;
+
+  cursor:pointer;
+
+}
+
+
+
+.carousel-btn.left{
+
+  left:-20px;
+
+}
+
+
+
+.carousel-btn.right{
+
+  right:-20px;
+
+}
+
+
+
+
+/* =========================
+   CATEGORIAS
+========================= */
+
+
+.categoria-section{
+
+  margin:60px 8%;
+
+}
+
+
+
+.categoria-section h2{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+  width:max-content;
+
+
+  padding:12px 28px;
+
+  border-radius:999px;
+
+
+  background:
+
+  linear-gradient(
+
+    135deg,
+
+    #e8f5e9,
+
+    #c8e6c9
+
+  );
+
+
+  color:#2e7d32;
+
+  font-size:24px;
+
+  font-weight:700;
+
+
+  box-shadow:
+
+  0 8px 20px rgba(46,125,50,.15);
+
+  margin-bottom:25px;
+
+}
+
+
+
+.categoria-section h2::before{
+
+  content:"";
+
+  width:12px;
+
+  height:12px;
+
+  background:#4caf50;
+
+  border-radius:50%;
+
+  box-shadow:
+
+  0 0 0 6px rgba(76,175,80,.15);
+
+}
+
+
+
+.categoria-carousel{
+
+  display:flex;
+
+  gap:25px;
+
+  overflow-x:auto;
+
+  scroll-behavior:smooth;
+
+  padding:15px 5px 25px;
+
+}
+
+
+
+.categoria-carousel::-webkit-scrollbar{
+
+  height:8px;
+
+}
+
+
+
+.categoria-carousel::-webkit-scrollbar-thumb{
+
+  background:#81c784;
+
+  border-radius:20px;
+
+}
+
+
+
+@media(max-width:600px){
+
+  .offer-card{
+
+    min-width:260px;
+
+  }
+
+
+  .carousel-btn{
+
+    display:none;
+
+  }
+
+}
+
+/* =========================
+   PEDIDOS
+========================= */
+
+
+.catalog-grid{
+
+  margin:30px 8%;
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fill,minmax(280px,1fr));
+
+  gap:25px;
+
+}
+
+
+
+.pedido-card{
+
+  background:white;
+
+  border-radius:28px;
+
+  box-shadow:var(--shadow);
+
+  padding:20px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:12px;
+
+  transition:.25s;
+
+  cursor:pointer;
+
+}
+
+
+
+.pedido-card:hover{
+
+  transform:translateY(-6px);
+
+}
+
+
+
+/* TOPO PEDIDO */
+
+.pedido-topo{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:12px;
+
+}
+
+
+
+.fornecedor-avatar{
+
+  width:48px;
+
+  height:48px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:2px solid var(--green);
+
+}
+
+
+
+.fornecedor-info{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:4px;
+
+}
+
+
+
+.fornecedor-info h3{
+
+  font-size:15px;
+
+  font-weight:700;
+
+  color:var(--text);
+
+}
+
+
+
+/* STATUS */
+
+.status{
+
+  width:max-content;
+
+  font-size:11px;
+
+  padding:5px 12px;
+
+  border-radius:999px;
+
+  font-weight:700;
+
+}
+
+
+
+.status.pendente{
+
+  background:#fff3cd;
+
+  color:#856404;
+
+}
+
+
+
+.status.entregue{
+
+  background:#e8f5e9;
+
+  color:#2e7d32;
+
+}
+
+
+
+.status.cancelado{
+
+  background:#fdecea;
+
+  color:#c62828;
+
+}
+
+
+
+/* IMAGEM PRODUTO */
+
+
+.produto-img{
+
+  width:100%;
+
+  height:160px;
+
+  object-fit:cover;
+
+  border-radius:18px;
+
+}
+
+
+
+.pedido-resumo{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:6px;
+
+  font-size:14px;
+
+}
+
+
+
+.pedido-resumo p{
+
+  color:var(--muted);
+
+}
+
+
+
+.pedido-resumo strong{
+
+  color:var(--text);
+
+}
+
+
+
+
+/* =========================
+   PERFIL
+========================= */
+
+
+.perfil-hero{
+
+  margin:40px 8%;
+
+  display:flex;
+
+  justify-content:space-between;
+
+  align-items:center;
+
+  gap:40px;
+
+  background:white;
+
+  padding:40px;
+
+  border-radius:32px;
+
+  box-shadow:var(--shadow);
+
+}
+
+
+
+.perfil-hero-info h2{
+
+  font-size:2.4rem;
+
+  color:var(--green-dark);
+
+}
+
+
+
+.perfil-hero-info p{
+
+  margin-top:10px;
+
+  color:var(--muted);
+
+}
+
+
+
+.perfil-hero-foto img{
+
+  width:170px;
+
+  height:170px;
+
+  border-radius:50%;
+
+  object-fit:cover;
+
+  border:5px solid white;
+
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+
+}
+
+
+
+.perfil-acoes{
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:16px;
+
+  flex-wrap:wrap;
+
+  margin:30px 0;
+
+}
+
+
+
+.perfil-acoes .chip{
+
+  padding:14px 28px;
+
+}
+
+
+
+.chip-sair{
+
+  background:#dc2626!important;
+
+  color:white!important;
+
+}
+
+
+
+.chip-sair:hover{
+
+  background:#b91c1c!important;
+
+}
+
+
+
+@media(max-width:768px){
+
+  .perfil-hero{
+
+    flex-direction:column-reverse;
+
+    text-align:center;
+
+  }
+
+
+  .perfil-hero-foto img{
+
+    width:130px;
+
+    height:130px;
+
+  }
+
+}/* =========================
+   MODAL GERAL
+========================= */
+
+
+.modal{
+
+  position:fixed;
+
+  inset:0;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  background:rgba(0,0,0,.55);
+
+  backdrop-filter:blur(8px);
+
+  z-index:99999;
+
+}
+
+
+
+.modal.hidden{
+
+  display:none;
+
+}
+
+
+
+.modal-overlay{
+
+  position:absolute;
+
+  inset:0;
+
+  background:rgba(0,0,0,.55);
+
+}
+
+
+
+.modal-content,
+.modal-card-detail{
+
+
+  position:relative;
+
+  z-index:2;
+
+
+  width:90%;
+
+  max-width:600px;
+
+
+  max-height:85vh;
+
+
+  overflow-y:auto;
+
+
+  background:white;
+
+
+  border-radius:35px;
+
+
+  padding:30px;
+
+
+  box-shadow:
+
+  0 30px 80px rgba(0,0,0,.35);
+
+
+  animation:modalShow .3s ease;
+
+}
+
+
+
+@keyframes modalShow{
+
+  from{
+
+    opacity:0;
+
+    transform:scale(.9);
+
+  }
+
+
+  to{
+
+    opacity:1;
+
+    transform:scale(1);
+
+  }
+
+}
+
+
+
+/* FECHAR */
+
+
+.close-btn,
+.modal-close{
+
+  position:absolute;
+
+  top:18px;
+
+  right:20px;
+
+
+  width:40px;
+
+  height:40px;
+
+
+  border:none;
+
+  border-radius:50%;
+
+
+  background:#f1f5f1;
+
+
+  font-size:25px;
+
+  cursor:pointer;
+
+}
+
+
+
+.close-btn:hover,
+.modal-close:hover{
+
+  background:var(--green);
+
+  color:white;
+
+}
+
+
+
+
+/* IMAGEM MODAL */
+
+
+.modal-img,
+.detalhe-img{
+
+  width:100%;
+
+  height:260px;
+
+  object-fit:cover;
+
+  border-radius:25px;
+
+  margin-bottom:20px;
+
+}
+
+
+
+
+/* DETALHE OFERTA */
+
+
+.detalhe-oferta h2,
+.detalhe-oferta-modal h2{
+
+  font-size:28px;
+
+  color:var(--green-dark);
+
+}
+
+
+
+.detalhe-oferta p,
+.detalhe-oferta-modal p{
+
+  margin:12px 0;
+
+  padding:12px 15px;
+
+  background:#f8faf8;
+
+  border-radius:15px;
+
+  color:var(--muted);
+
+}
+
+
+
+
+/* PRODUTOS NO MODAL */
+
+
+.produtos-oferta-box{
+
+  margin-top:20px;
+
+}
+
+
+
+.produtos-oferta-box h3{
+
+  color:var(--green-dark);
+
+}
+
+
+
+.produto-oferta-item{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:15px;
+
+  background:#f7f7f7;
+
+  padding:12px;
+
+  border-radius:18px;
+
+  margin-top:12px;
+
+}
+
+
+
+.produto-oferta-foto{
+
+  width:65px;
+
+  height:65px;
+
+  object-fit:cover;
+
+  border-radius:15px;
+
+}
+
+
+
+
+/* RESERVA */
+
+
+.reserva-box{
+
+  background:#f1f8f1;
+
+  padding:15px;
+
+  border-radius:20px;
+
+  margin-top:20px;
+
+}
+
+
+
+.reserva-box input{
+
+  width:100%;
+
+  padding:12px;
+
+  border-radius:14px;
+
+  border:1px solid #ddd;
+
+}
+
+
+
+.btn-reserva{
+
+  width:100%;
+
+  margin-top:15px;
+
+  padding:16px;
+
+
+  border:none;
+
+  border-radius:18px;
+
+
+  background:
+
+  linear-gradient(
+
+    135deg,
+
+    var(--green),
+
+    var(--green-dark)
+
+  );
+
+
+  color:white;
+
+  font-size:16px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+}
+
+
+
+/* AVALIAÇÃO */
+
+
+.btn-avaliar{
+
+  background:
+
+  linear-gradient(
+
+    135deg,
+
+    #22c55e,
+
+    #16a34a
+
+  );
+
+
+  color:white;
+
+  border:none;
+
+  padding:12px 20px;
+
+  border-radius:14px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+}
+
+
+
+.avaliacao-estrelas{
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:10px;
+
+  padding-top:14px;
+
+}
+
+
+
+.avaliacao-estrelas span{
+
+  font-size:32px;
+
+  cursor:pointer;
+
+  color:#ccc;
+
+}
+
+
+
+.avaliacao-estrelas span:hover{
+
+  color:gold;
+
+}
+
+
+
+/* RESPONSIVO FINAL */
+
+
+@media(max-width:900px){
+
+
+  .catalog-topbar{
+
+    flex-direction:column;
+
+    gap:15px;
+
+  }
+
+
+  .search-box input{
+
+    width:100%;
+
+  }
+
+
+}
+
+
+@media(max-width:600px){
+
+  .modal-content,
+  .modal-card-detail{
+
+    padding:20px;
+
+    border-radius:25px;
+
+  }
+
+
+}
+
+/* =========================
+   FOTO EMPRESA NO MODAL
+========================= */
+
+.empresa-header-modal{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:#f5faf5;
+    padding:12px;
+    border-radius:20px;
+}
+
+
+.empresa-foto-modal{
+
+    width:55px !important;
+
+    height:55px !important;
+
+    min-width:55px;
+
+    border-radius:50% !important;
+
+    object-fit:cover !important;
+
+    border:3px solid var(--green);
+
+    display:block;
+
+}
+
+
+
+.empresa-header-modal img{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+}
+
+/* FOTO DO FORNECEDOR NO MODAL DE PEDIDOS */
+
+.empresa-header-modal{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:#f7faf7;
+
+    padding:15px;
+
+    border-radius:20px;
+
+    margin-bottom:20px;
+
+}
+
+
+.empresa-foto-modal{
+
+    width:60px !important;
+
+    height:60px !important;
+
+    border-radius:50% !important;
+
+    object-fit:cover !important;
+
+    border:3px solid var(--green);
+
+    flex-shrink:0;
+
+}
+
+/* FUNDO DO MODAL */
+.modal-overlay{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.55);
+
+    backdrop-filter:blur(8px);
+
+    z-index:99999;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+
+/* CAIXA DO MODAL */
+
+.modal-overlay .modal{
+
+    width:90%;
+    max-width:600px;
+
+    max-height:85vh;
+
+    background:white;
+
+    border-radius:30px;
+
+    padding:30px;
+
+    overflow-y:auto;
+
+    position:relative;
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+/* CABEÇALHO */
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:15px;
+
+}
+
+
+/* STATUS PENDENTE */
+
+.modal-status{
+
+    align-self:flex-start;
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    margin-bottom:20px;
+
+}
+
+
+.modal-status.pendente{
+
+    background:#fff3cd;
+
+    color:#856404;
+
+}
+
+
+/* CONTEÚDO */
+
+.modal-body{
+
+    flex:1;
+
+}
+
+
+/* RODAPÉ DOS BOTÕES */
+
+.modal-footer{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:25px;
+
+    padding-top:20px;
+
+    border-top:1px solid #eee;
+
+}
+
+
+.modal-footer button{
+
+    flex:1;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:15px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+}
+
+
+.modal-footer button:first-child{
+
+    background:#dc2626;
+
+    color:white;
+
+}
+
+
+.modal-footer button:last-child{
+
+    background:#4caf50;
+
+    color:white;
+
+}
+/* PRODUTOS */
+
+.produtos-oferta{
+
+    margin-top:20px;
+
+}
+
+
+.produto-item{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    background:#f7faf7;
+
+    padding:12px;
+
+    border-radius:18px;
+
+    margin-top:10px;
+
+}
+
+
+
+.produto-item-img{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:15px;
+
+    object-fit:cover;
+
+}
+
+.modal-overlay .modal{
+
+    width:92%;
+    max-width:520px;
+
+    max-height:90vh;
+
+    background:white;
+
+    border-radius:32px;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+    position:relative;
+
+    box-shadow:
+    0 25px 70px rgba(0,0,0,.25);
+
+}
+
+
+.empresa-header-modal{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    background:linear-gradient(
+        135deg,
+        #f1fff2,
+        #ffffff
+    );
+    padding:15px;
+    border-radius:22px;
+    margin-bottom:20px;
+    width:100%;
+}
+
+
+.empresa-foto-modal{
+
+    width:65px !important;
+    height:65px !important;
+
+    min-width:65px !important;
+    min-height:65px !important;
+
+    flex:0 0 65px;
+
+    border-radius:50% !important;
+
+    object-fit:cover !important;
+
+    border:3px solid #4caf50;
+}
+
+
+.empresa-texto{
+
+    flex:1;
+    min-width:0;
+    overflow:hidden;
+
+}
+
+
+.empresa-texto strong{
+
+    display:block;
+
+    font-size:18px;
+
+    color:#2e7d32;
+
+    white-space:normal;
+
+    overflow-wrap:anywhere;
+
+}
+
+/* Corrige corte da foto do fornecedor no modal */
+
+.empresa-header-modal{
+    overflow:visible !important;
+    align-items:center;
+}
+
+
+.empresa-foto-modal{
+    width:65px !important;
+    height:65px !important;
+    min-width:65px !important;
+    min-height:65px !important;
+
+    object-fit:cover !important;
+
+    border-radius:50% !important;
+
+    display:block !important;
+}
+
+/* ===============================
+   AJUSTE FINAL FOTO FORNECEDOR MODAL
+================================ */
+
+.empresa-header-modal{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    overflow:visible !important;
+}
+
+
+.empresa-foto-modal{
+    width:80px !important;
+    height:80px !important;
+
+    min-width:80px !important;
+    min-height:80px !important;
+
+    max-width:80px !important;
+    max-height:80px !important;
+
+    border-radius:50% !important;
+
+    object-fit:cover !important;
+
+    flex-shrink:0;
+
+    display:block;
+}
+
+
+.empresa-texto{
+    flex:1;
+}
+
+
+.empresa-texto strong{
+
+    font-size:20px;
+
+    color:#2e7d32;
+
+    white-space:normal;
+
+}
+
+.meus-pedidos-btn{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:13px 25px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    background:
+    linear-gradient(
+        135deg,
+        #66bb6a,
+        #2e7d32
+    );
+
+    box-shadow:
+    0 8px 20px rgba(46,125,50,.25);
+
+    transition:.3s;
+
+}
+
+
+.meus-pedidos-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+    0 15px 30px rgba(46,125,50,.35);
+
+}
